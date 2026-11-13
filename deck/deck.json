@@ -1,0 +1,631 @@
+{
+  "version": 1,
+  "deckName": "Mazo Personal",
+  "baseUrl": "https://TU-USUARIO.github.io/tarot-widget/deck/",
+  "cards": [
+    {
+      "id": "fool",
+      "name": "El Loco",
+      "arcana": "major",
+      "suit": null,
+      "number": 0,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-00-fool.svg"
+    },
+    {
+      "id": "magician",
+      "name": "El Mago",
+      "arcana": "major",
+      "suit": null,
+      "number": 1,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-01-magician.svg"
+    },
+    {
+      "id": "high-priestess",
+      "name": "La Sacerdotisa",
+      "arcana": "major",
+      "suit": null,
+      "number": 2,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-02-high-priestess.svg"
+    },
+    {
+      "id": "empress",
+      "name": "La Emperatriz",
+      "arcana": "major",
+      "suit": null,
+      "number": 3,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-03-empress.svg"
+    },
+    {
+      "id": "emperor",
+      "name": "El Emperador",
+      "arcana": "major",
+      "suit": null,
+      "number": 4,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-04-emperor.svg"
+    },
+    {
+      "id": "hierophant",
+      "name": "El Hierofante",
+      "arcana": "major",
+      "suit": null,
+      "number": 5,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-05-hierophant.svg"
+    },
+    {
+      "id": "lovers",
+      "name": "Los Enamorados",
+      "arcana": "major",
+      "suit": null,
+      "number": 6,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-06-lovers.svg"
+    },
+    {
+      "id": "chariot",
+      "name": "El Carro",
+      "arcana": "major",
+      "suit": null,
+      "number": 7,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-07-chariot.svg"
+    },
+    {
+      "id": "strength",
+      "name": "La Fuerza",
+      "arcana": "major",
+      "suit": null,
+      "number": 8,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-08-strength.svg"
+    },
+    {
+      "id": "hermit",
+      "name": "El Ermitaño",
+      "arcana": "major",
+      "suit": null,
+      "number": 9,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-09-hermit.svg"
+    },
+    {
+      "id": "wheel-of-fortune",
+      "name": "La Rueda de la Fortuna",
+      "arcana": "major",
+      "suit": null,
+      "number": 10,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-10-wheel-of-fortune.svg"
+    },
+    {
+      "id": "justice",
+      "name": "La Justicia",
+      "arcana": "major",
+      "suit": null,
+      "number": 11,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-11-justice.svg"
+    },
+    {
+      "id": "hanged-man",
+      "name": "El Colgado",
+      "arcana": "major",
+      "suit": null,
+      "number": 12,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-12-hanged-man.svg"
+    },
+    {
+      "id": "death",
+      "name": "La Muerte",
+      "arcana": "major",
+      "suit": null,
+      "number": 13,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-13-death.svg"
+    },
+    {
+      "id": "temperance",
+      "name": "La Templanza",
+      "arcana": "major",
+      "suit": null,
+      "number": 14,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-14-temperance.svg"
+    },
+    {
+      "id": "devil",
+      "name": "El Diablo",
+      "arcana": "major",
+      "suit": null,
+      "number": 15,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-15-devil.svg"
+    },
+    {
+      "id": "tower",
+      "name": "La Torre",
+      "arcana": "major",
+      "suit": null,
+      "number": 16,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-16-tower.svg"
+    },
+    {
+      "id": "star",
+      "name": "La Estrella",
+      "arcana": "major",
+      "suit": null,
+      "number": 17,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-17-star.svg"
+    },
+    {
+      "id": "moon",
+      "name": "La Luna",
+      "arcana": "major",
+      "suit": null,
+      "number": 18,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-18-moon.svg"
+    },
+    {
+      "id": "sun",
+      "name": "El Sol",
+      "arcana": "major",
+      "suit": null,
+      "number": 19,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-19-sun.svg"
+    },
+    {
+      "id": "judgement",
+      "name": "El Juicio",
+      "arcana": "major",
+      "suit": null,
+      "number": 20,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-20-judgement.svg"
+    },
+    {
+      "id": "world",
+      "name": "El Mundo",
+      "arcana": "major",
+      "suit": null,
+      "number": 21,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-21-world.svg"
+    },
+    {
+      "id": "ace-cups",
+      "name": "As de Copas",
+      "arcana": "minor",
+      "suit": "cups",
+      "number": 1,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-ace-cups.svg"
+    },
+    {
+      "id": "two-cups",
+      "name": "Dos de Copas",
+      "arcana": "minor",
+      "suit": "cups",
+      "number": 2,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-two-cups.svg"
+    },
+    {
+      "id": "three-cups",
+      "name": "Tres de Copas",
+      "arcana": "minor",
+      "suit": "cups",
+      "number": 3,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-three-cups.svg"
+    },
+    {
+      "id": "four-cups",
+      "name": "Cuatro de Copas",
+      "arcana": "minor",
+      "suit": "cups",
+      "number": 4,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-four-cups.svg"
+    },
+    {
+      "id": "five-cups",
+      "name": "Cinco de Copas",
+      "arcana": "minor",
+      "suit": "cups",
+      "number": 5,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-five-cups.svg"
+    },
+    {
+      "id": "six-cups",
+      "name": "Seis de Copas",
+      "arcana": "minor",
+      "suit": "cups",
+      "number": 6,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-six-cups.svg"
+    },
+    {
+      "id": "seven-cups",
+      "name": "Siete de Copas",
+      "arcana": "minor",
+      "suit": "cups",
+      "number": 7,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-seven-cups.svg"
+    },
+    {
+      "id": "eight-cups",
+      "name": "Ocho de Copas",
+      "arcana": "minor",
+      "suit": "cups",
+      "number": 8,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-eight-cups.svg"
+    },
+    {
+      "id": "nine-cups",
+      "name": "Nueve de Copas",
+      "arcana": "minor",
+      "suit": "cups",
+      "number": 9,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-nine-cups.svg"
+    },
+    {
+      "id": "ten-cups",
+      "name": "Diez de Copas",
+      "arcana": "minor",
+      "suit": "cups",
+      "number": 10,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-ten-cups.svg"
+    },
+    {
+      "id": "page-cups",
+      "name": "Sota de Copas",
+      "arcana": "minor",
+      "suit": "cups",
+      "number": 11,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-page-cups.svg"
+    },
+    {
+      "id": "knight-cups",
+      "name": "Caballo de Copas",
+      "arcana": "minor",
+      "suit": "cups",
+      "number": 12,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-knight-cups.svg"
+    },
+    {
+      "id": "queen-cups",
+      "name": "Reina de Copas",
+      "arcana": "minor",
+      "suit": "cups",
+      "number": 13,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-queen-cups.svg"
+    },
+    {
+      "id": "king-cups",
+      "name": "Rey de Copas",
+      "arcana": "minor",
+      "suit": "cups",
+      "number": 14,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-king-cups.svg"
+    },
+    {
+      "id": "ace-coins",
+      "name": "As de Monedas",
+      "arcana": "minor",
+      "suit": "coins",
+      "number": 1,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-ace-coins.svg"
+    },
+    {
+      "id": "two-coins",
+      "name": "Dos de Monedas",
+      "arcana": "minor",
+      "suit": "coins",
+      "number": 2,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-two-coins.svg"
+    },
+    {
+      "id": "three-coins",
+      "name": "Tres de Monedas",
+      "arcana": "minor",
+      "suit": "coins",
+      "number": 3,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-three-coins.svg"
+    },
+    {
+      "id": "four-coins",
+      "name": "Cuatro de Monedas",
+      "arcana": "minor",
+      "suit": "coins",
+      "number": 4,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-four-coins.svg"
+    },
+    {
+      "id": "five-coins",
+      "name": "Cinco de Monedas",
+      "arcana": "minor",
+      "suit": "coins",
+      "number": 5,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-five-coins.svg"
+    },
+    {
+      "id": "six-coins",
+      "name": "Seis de Monedas",
+      "arcana": "minor",
+      "suit": "coins",
+      "number": 6,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-six-coins.svg"
+    },
+    {
+      "id": "seven-coins",
+      "name": "Siete de Monedas",
+      "arcana": "minor",
+      "suit": "coins",
+      "number": 7,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-seven-coins.svg"
+    },
+    {
+      "id": "eight-coins",
+      "name": "Ocho de Monedas",
+      "arcana": "minor",
+      "suit": "coins",
+      "number": 8,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-eight-coins.svg"
+    },
+    {
+      "id": "nine-coins",
+      "name": "Nueve de Monedas",
+      "arcana": "minor",
+      "suit": "coins",
+      "number": 9,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-nine-coins.svg"
+    },
+    {
+      "id": "ten-coins",
+      "name": "Diez de Monedas",
+      "arcana": "minor",
+      "suit": "coins",
+      "number": 10,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-ten-coins.svg"
+    },
+    {
+      "id": "page-coins",
+      "name": "Sota de Monedas",
+      "arcana": "minor",
+      "suit": "coins",
+      "number": 11,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-page-coins.svg"
+    },
+    {
+      "id": "knight-coins",
+      "name": "Caballo de Monedas",
+      "arcana": "minor",
+      "suit": "coins",
+      "number": 12,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-knight-coins.svg"
+    },
+    {
+      "id": "queen-coins",
+      "name": "Reina de Monedas",
+      "arcana": "minor",
+      "suit": "coins",
+      "number": 13,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-queen-coins.svg"
+    },
+    {
+      "id": "king-coins",
+      "name": "Rey de Monedas",
+      "arcana": "minor",
+      "suit": "coins",
+      "number": 14,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-king-coins.svg"
+    },
+    {
+      "id": "ace-swords",
+      "name": "As de Espadas",
+      "arcana": "minor",
+      "suit": "swords",
+      "number": 1,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-ace-swords.svg"
+    },
+    {
+      "id": "two-swords",
+      "name": "Dos de Espadas",
+      "arcana": "minor",
+      "suit": "swords",
+      "number": 2,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-two-swords.svg"
+    },
+    {
+      "id": "three-swords",
+      "name": "Tres de Espadas",
+      "arcana": "minor",
+      "suit": "swords",
+      "number": 3,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-three-swords.svg"
+    },
+    {
+      "id": "four-swords",
+      "name": "Cuatro de Espadas",
+      "arcana": "minor",
+      "suit": "swords",
+      "number": 4,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-four-swords.svg"
+    },
+    {
+      "id": "five-swords",
+      "name": "Cinco de Espadas",
+      "arcana": "minor",
+      "suit": "swords",
+      "number": 5,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-five-swords.svg"
+    },
+    {
+      "id": "six-swords",
+      "name": "Seis de Espadas",
+      "arcana": "minor",
+      "suit": "swords",
+      "number": 6,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-six-swords.svg"
+    },
+    {
+      "id": "seven-swords",
+      "name": "Siete de Espadas",
+      "arcana": "minor",
+      "suit": "swords",
+      "number": 7,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-seven-swords.svg"
+    },
+    {
+      "id": "eight-swords",
+      "name": "Ocho de Espadas",
+      "arcana": "minor",
+      "suit": "swords",
+      "number": 8,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-eight-swords.svg"
+    },
+    {
+      "id": "nine-swords",
+      "name": "Nueve de Espadas",
+      "arcana": "minor",
+      "suit": "swords",
+      "number": 9,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-nine-swords.svg"
+    },
+    {
+      "id": "ten-swords",
+      "name": "Diez de Espadas",
+      "arcana": "minor",
+      "suit": "swords",
+      "number": 10,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-ten-swords.svg"
+    },
+    {
+      "id": "page-swords",
+      "name": "Sota de Espadas",
+      "arcana": "minor",
+      "suit": "swords",
+      "number": 11,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-page-swords.svg"
+    },
+    {
+      "id": "knight-swords",
+      "name": "Caballo de Espadas",
+      "arcana": "minor",
+      "suit": "swords",
+      "number": 12,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-knight-swords.svg"
+    },
+    {
+      "id": "queen-swords",
+      "name": "Reina de Espadas",
+      "arcana": "minor",
+      "suit": "swords",
+      "number": 13,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-queen-swords.svg"
+    },
+    {
+      "id": "king-swords",
+      "name": "Rey de Espadas",
+      "arcana": "minor",
+      "suit": "swords",
+      "number": 14,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-king-swords.svg"
+    },
+    {
+      "id": "ace-wands",
+      "name": "As de Bastos",
+      "arcana": "minor",
+      "suit": "wands",
+      "number": 1,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-ace-wands.svg"
+    },
+    {
+      "id": "two-wands",
+      "name": "Dos de Bastos",
+      "arcana": "minor",
+      "suit": "wands",
+      "number": 2,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-two-wands.svg"
+    },
+    {
+      "id": "three-wands",
+      "name": "Tres de Bastos",
+      "arcana": "minor",
+      "suit": "wands",
+      "number": 3,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-three-wands.svg"
+    },
+    {
+      "id": "four-wands",
+      "name": "Cuatro de Bastos",
+      "arcana": "minor",
+      "suit": "wands",
+      "number": 4,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-four-wands.svg"
+    },
+    {
+      "id": "five-wands",
+      "name": "Cinco de Bastos",
+      "arcana": "minor",
+      "suit": "wands",
+      "number": 5,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-five-wands.svg"
+    },
+    {
+      "id": "six-wands",
+      "name": "Seis de Bastos",
+      "arcana": "minor",
+      "suit": "wands",
+      "number": 6,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-six-wands.svg"
+    },
+    {
+      "id": "seven-wands",
+      "name": "Siete de Bastos",
+      "arcana": "minor",
+      "suit": "wands",
+      "number": 7,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-seven-wands.svg"
+    },
+    {
+      "id": "eight-wands",
+      "name": "Ocho de Bastos",
+      "arcana": "minor",
+      "suit": "wands",
+      "number": 8,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-eight-wands.svg"
+    },
+    {
+      "id": "nine-wands",
+      "name": "Nueve de Bastos",
+      "arcana": "minor",
+      "suit": "wands",
+      "number": 9,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-nine-wands.svg"
+    },
+    {
+      "id": "ten-wands",
+      "name": "Diez de Bastos",
+      "arcana": "minor",
+      "suit": "wands",
+      "number": 10,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-ten-wands.svg"
+    },
+    {
+      "id": "page-wands",
+      "name": "Sota de Bastos",
+      "arcana": "minor",
+      "suit": "wands",
+      "number": 11,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-page-wands.svg"
+    },
+    {
+      "id": "knight-wands",
+      "name": "Caballo de Bastos",
+      "arcana": "minor",
+      "suit": "wands",
+      "number": 12,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-knight-wands.svg"
+    },
+    {
+      "id": "queen-wands",
+      "name": "Reina de Bastos",
+      "arcana": "minor",
+      "suit": "wands",
+      "number": 13,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-queen-wands.svg"
+    },
+    {
+      "id": "king-wands",
+      "name": "Rey de Bastos",
+      "arcana": "minor",
+      "suit": "wands",
+      "number": 14,
+      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-king-wands.svg"
+    }
+  ]
+}
