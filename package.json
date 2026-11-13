@@ -1,0 +1,11 @@
+{
+  "name": "tarot-widget",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test 'tests/**/*.test.js'",
+    "placeholders": "node scripts/generate-placeholders.mjs",
+    "deck": "node scripts/generate-deck.mjs"
+  }
+}
