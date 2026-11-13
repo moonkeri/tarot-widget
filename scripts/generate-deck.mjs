@@ -15,22 +15,40 @@ import { CARDS, CARDS_BY_ID, DEFAULT_BASE_URL, RANKS } from './card-names.mjs';
 import { buildDeck, writeDeck } from './deck-format.mjs';
 
 const RAIZ = fileURLToPath(new URL('..', import.meta.url));
-const CARDS_DIR = join(RAIZ, 'deck', 'cards');
+export const CARDS_DIR = join(RAIZ, 'deck', 'cards');
 const DECK_PATH = join(RAIZ, 'deck', 'deck.json');
 
 // Extensiones de imagen admitidas.
 const EXTENSIONES = ['.jpg', '.jpeg', '.png', '.webp', '.svg'];
 
+// Flags que el script entiende. Los que llevan valor consumen el argumento
+// siguiente, de modo que ese valor no se reporte como flag desconocido.
+const FLAGS_CON_VALOR = ['--base-url', '--out', '--cards'];
+
 // Parsea los argumentos opcionales: --base-url <url>, --out <ruta> y --cards <dir>.
-export function parseArgs(argv) {
+// Los argumentos desconocidos se avisan por stderr pero no bloquean: el deck
+// se genera igual.
+export function parseArgs(argv, avisos) {
   const opts = { baseUrl: DEFAULT_BASE_URL, out: DECK_PATH, cards: CARDS_DIR };
+  const ignore = avisos || [];
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i] === '--base-url' && argv[i + 1]) {
-      opts.baseUrl = argv[++i];
-    } else if (argv[i] === '--out' && argv[i + 1]) {
-      opts.out = resolve(RAIZ, argv[++i]);
-    } else if (argv[i] === '--cards' && argv[i + 1]) {
-      opts.cards = resolve(RAIZ, argv[++i]);
+    const flag = argv[i];
+    if (FLAGS_CON_VALOR.includes(flag)) {
+      if (!argv[i + 1]) {
+        // Flag conocido pero sin valor: se avisa y no se consume nada.
+        ignore.push('El flag "' + flag + '" necesita un valor; se ha ignorado.');
+        continue;
+      }
+      const valor = argv[++i];
+      if (flag === '--base-url') {
+        opts.baseUrl = valor;
+      } else if (flag === '--out') {
+        opts.out = resolve(RAIZ, valor);
+      } else {
+        opts.cards = resolve(RAIZ, valor);
+      }
+    } else if (flag.startsWith('--')) {
+      ignore.push('Argumento desconocido "' + flag + '": se ha ignorado.');
     }
   }
   return opts;
@@ -81,14 +99,61 @@ export function nombreDerivado(id, file) {
   return texto || file;
 }
 
-function main() {
-  const opts = parseArgs(process.argv.slice(2));
+// Desempate entre dos archivos que describen la MISMA carta.
+//
+// Regla: gana el archivo con extension de imagen real (.jpg, .jpeg, .png,
+// .webp) frente al .svg, porque el .svg es el placeholder de desarrollo y la
+// imagen raster es la ilustracion final del usuario. Si los dos son del mismo
+// tipo, gana el primero en orden alfabetico de nombre de archivo.
+//
+// La comparacion devuelve un numero positivo si "a" debe ganar, negativo si
+// gana "b" y 0 si son equivalentes (nunca ocurre: los nombres son distintos).
+export function compararPorPreferencia(a, b) {
+  const extA = a.slice(a.lastIndexOf('.')).toLowerCase();
+  const extB = b.slice(b.lastIndexOf('.')).toLowerCase();
+  const realA = extA !== '.svg';
+  const realB = extB !== '.svg';
+  if (realA !== realB) return realA ? 1 : -1;
+  // Mismo tipo: orden alfabetico, siempre igual para la misma entrada.
+  return a < b ? 1 : a > b ? -1 : 0;
+}
+
+// Motivo por el que un archivo gana el desempate contra otro.
+function motivoGanador(ganador, perdedor) {
+  const extGanador = ganador.slice(ganador.lastIndexOf('.')).toLowerCase();
+  const extPerdedor = perdedor.slice(perdedor.lastIndexOf('.')).toLowerCase();
+  if (extGanador !== '.svg' && extPerdedor === '.svg') {
+    return 'imagen real, tiene prioridad sobre el placeholder .svg';
+  }
+  return 'mismo tipo de imagen, gana el primero en orden alfabetico';
+}
+
+// Genera el deck a partir de los archivos de un directorio.
+// Devuelve el deck escrito y los avisos de stdout y stderr.
+//
+// `argv` son los argumentos de linea de comandos: se parsean aqui para que
+// las llamadas de prueba y las del CLI compartan exactamente el mismo
+// camino (avisos de flags desconocidos incluidos).
+export function generarDeck(opts) {
+  const errores = opts.stderr || [];
+  const salida = opts.stdout || [];
+  const avisos = [];
+
+  const args = parseArgs(opts.argv || [], avisos);
+  const cardsDir = opts.cards || args.cards;
+  const outPath = opts.out || args.out;
+  const baseUrl = opts.baseUrl || args.baseUrl;
+
+  // Los avisos de argumentos desconocidos van a stderr.
+  for (const aviso of avisos) {
+    errores.push(aviso);
+  }
 
   // Se listan TODOS los archivos del directorio: los que no encajan en el
   // patron se reportan y se omiten, para que el usuario vea el problema.
-  const archivos = readdirSync(opts.cards).sort();
+  const archivos = readdirSync(cardsDir).sort();
 
-  const cards = [];
+  const porId = new Map();
   const omitidas = [];
 
   for (const file of archivos) {
@@ -98,7 +163,7 @@ function main() {
       continue;
     }
     const carta = CARDS_BY_ID.get(parsed.id);
-    cards.push({
+    const card = {
       id: parsed.id,
       // Id desconocido: se deriva el nombre del archivo y se avisa por stdout.
       name: carta ? carta.name : nombreDerivado(parsed.id, file),
@@ -106,15 +171,36 @@ function main() {
       suit: parsed.suit,
       number: parsed.number,
       file: file
-    });
+    };
     if (!carta) {
-      console.log('Aviso: "' + file + '" no esta en la tabla de cartas; se uso un nombre derivado.');
+      salida.push('Aviso: "' + file + '" no esta en la tabla de cartas; se uso un nombre derivado.');
     }
+
+    // Un id no puede repetirse en el deck.json. Si dos archivos describen la
+    // misma carta, gana el preferido y el otro se descarta avisando.
+    const anterior = porId.get(parsed.id);
+    if (!anterior) {
+      porId.set(parsed.id, card);
+      continue;
+    }
+    const ganaElNuevo = compararPorPreferencia(file, anterior.file) > 0;
+    const ganador = ganaElNuevo ? file : anterior.file;
+    const perdedor = ganaElNuevo ? anterior.file : file;
+    if (ganaElNuevo) {
+      porId.set(parsed.id, card);
+    }
+    errores.push(
+      'Duplicado: "' + anterior.file + '" y "' + file + '" describen la carta "' +
+      parsed.id + '". Se usa "' + ganador + '" (' + motivoGanador(ganador, perdedor) +
+      ') y se descarta "' + perdedor + '".'
+    );
   }
 
   for (const file of omitidas) {
-    console.log('Omitido "' + file + '": el nombre no encaja en el patron esperado.');
+    salida.push('Omitido "' + file + '": el nombre no encaja en el patron esperado.');
   }
+
+  const cards = Array.from(porId.values());
 
   // Orden canonico de la tabla compartida, para que el deck.json sea
   // identico lo escriba quien lo escriba. Las cartas que no estan en la tabla
@@ -128,11 +214,29 @@ function main() {
     return ia - ib;
   });
 
-  writeDeck(opts.out, buildDeck(cards, opts.baseUrl));
+  const deck = buildDeck(cards, baseUrl);
+  writeDeck(outPath, deck);
 
-  console.log(cards.length + ' cartas escritas en ' + opts.out);
+  salida.push(cards.length + ' cartas escritas en ' + outPath);
   if (omitidas.length) {
-    console.log(omitidas.length + ' archivo(s) omitido(s).');
+    salida.push(omitidas.length + ' archivo(s) omitido(s).');
+  }
+
+  return { deck: deck, stdout: salida, stderr: errores };
+}
+
+function main() {
+  const resultado = generarDeck({
+    argv: process.argv.slice(2),
+    stdout: [],
+    stderr: []
+  });
+
+  for (const linea of resultado.stdout) {
+    console.log(linea);
+  }
+  for (const linea of resultado.stderr) {
+    console.error(linea);
   }
 }
 
