@@ -93,6 +93,16 @@
     }
   ];
 
+  // Layout por defecto: el que se usa cuando NO hay tirada (panel en blanco,
+  // store vacio). El panel y el display deben usar SIEMPRE este mismo, para
+  // que no se desincronicen entre si.
+  //
+  // OJO: es distinto del fallback de parseState/emptyState, que es
+  // LAYOUTS[0].id. Ese ultimo es el "fallback de estado corrupto": un estado
+  // cuyo layout no se reconoce se normaliza a un layout valido cualquiera.
+  // Este es el "layout inicial valido": el estado vacio de una tirada.
+  var DEFAULT_LAYOUT = 'cruz';
+
   function getLayout(id) {
     for (var i = 0; i < LAYOUTS.length; i++) {
       if (LAYOUTS[i].id === id) return LAYOUTS[i];
@@ -143,16 +153,21 @@
     return { ok: true, cards: cards, errors: errors, skipped: skipped };
   }
 
+  // Layout de reserva para un estado CORRUPTO (layout desconocido o
+  // invalido). No confundir con DEFAULT_LAYOUT, que es el layout inicial de
+  // una tirada vacia pero valida.
+  var FALLBACK_LAYOUT = LAYOUTS[0].id;
+
   function emptyState(layoutId) {
-    var layout = getLayout(layoutId) ? layoutId : LAYOUTS[0].id;
+    var layout = getLayout(layoutId) ? layoutId : FALLBACK_LAYOUT;
     return { layout: layout, slots: {}, updatedAt: 0 };
   }
 
   function parseState(raw) {
     if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
-      return emptyState(LAYOUTS[0].id);
+      return emptyState(FALLBACK_LAYOUT);
     }
-    var layout = getLayout(raw.layout) ? raw.layout : LAYOUTS[0].id;
+    var layout = getLayout(raw.layout) ? raw.layout : FALLBACK_LAYOUT;
     var slots = {};
     if (raw.slots && typeof raw.slots === 'object' && !Array.isArray(raw.slots)) {
       var keys = Object.keys(raw.slots);
@@ -206,6 +221,11 @@
     shuffle: shuffle,
     validateDeck: validateDeck,
     LAYOUTS: LAYOUTS,
+    // Layout inicial de una tirada vacia pero valida. Lo usan el panel y el
+    // display para no desincronizarse.
+    DEFAULT_LAYOUT: DEFAULT_LAYOUT,
+    // Layout de reserva para un estado corrupto (layout desconocido).
+    FALLBACK_LAYOUT: FALLBACK_LAYOUT,
     getLayout: getLayout,
     emptyState: emptyState,
     parseState: parseState,

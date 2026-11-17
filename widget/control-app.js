@@ -451,7 +451,9 @@
 
   function init(fieldData) {
     App.fieldData = fieldData || {};
-    App.state = deck().emptyState('cruz');
+    // El layout inicial lo fija TarotDeck.DEFAULT_LAYOUT: el display usa la
+    // misma constante, asi que panel y display nunca se desincronizan.
+    App.state = deck().emptyState(deck().DEFAULT_LAYOUT);
     App.catalog = [];
     App.order = [];
     App.selectedSlot = null;
@@ -483,7 +485,8 @@
         // pintaria y el usuario veria un panel vacio sin explicacion.
         // Se avisa, se sigue con un estado vacio del layout activo y el
         // panel sigue siendo utilizable.
-        App.state = deck().emptyState(App.state && App.state.layout ? App.state.layout : 'cruz');
+        App.state = deck().emptyState(
+          App.state && App.state.layout ? App.state.layout : deck().DEFAULT_LAYOUT);
         var detalle = String(err && err.message ? err.message : err);
         // Es un aviso propio, no el del deck: la carga del mazo puede
         // escribirse despues y no debe pisar este mensaje.

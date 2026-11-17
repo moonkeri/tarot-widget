@@ -17,7 +17,7 @@
           App.render(value);
         });
       }
-      App.render({ layout: 'cruz', slots: {}, updatedAt: 0 });
+      App.render({ layout: global.TarotDeck.DEFAULT_LAYOUT, slots: {}, updatedAt: 0 });
 
       global.addEventListener('onEventReceived', function (obj) {
         if (obj.detail.listener !== 'kvstore:update') return;
@@ -32,12 +32,12 @@
 
     render: function (raw) {
       var state = global.TarotDeck.parseState(raw);
-      // parseState(null) cae al primer layout (tres-fila), pero el panel
-      // arranca en 'cruz'. Con un store vacio ambos se ven igual salvo por
-      // el hueco de filas: se usa el layout inicial del panel para que el
-      // display y el panel coincidan siempre.
+      // parseState(null) cae al fallback de estado CORRUPTO (LAYOUTS[0].id),
+      // pero el store vacio no es un estado corrupto: es una tirada vacia pero
+      // valida, y su layout es DEFAULT_LAYOUT (el mismo que usa el panel).
+      // Asi el display y el panel coinciden siempre, incluso sin tirada.
       if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
-        state.layout = 'cruz';
+        state.layout = global.TarotDeck.DEFAULT_LAYOUT;
       }
       var opts = {
         showSlotLabels: !!(App.fieldData && App.fieldData.showSlotLabels),
