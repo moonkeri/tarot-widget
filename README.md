@@ -116,12 +116,17 @@ mapea por nombre de archivo, no por orden de lectura.
 ### Si el mazo esta incompleto
 
 Puedes subir las imagenes **de a poco**: el generador escribe el `deck.json` igualmente y
-avisa por stderr de cuantas cartas faltan y cuales son:
+avisa por stderr de cuantas cartas faltan y **como hay que llamar a cada archivo**:
 
 ```
 El mazo esta incompleto: 40 de 78 cartas; faltan 38.
-Faltan 38 cartas: ...
+Faltan estos 38 archivos en "<la ruta de deck/cards>" (sin extension):
+minor-two-cups, minor-three-cups, minor-six-cups, ... (la lista completa, los 38 nombres).
 ```
+
+La lista no se trunca: son como mucho 78 nombres y son **los mismos nombres base de la
+lista de arriba**, asi que puedes copiarlos tal cual al renombrar tus imagenes (la
+extension puede ser `.jpg`, `.jpeg`, `.png`, `.webp` o `.svg`).
 
 El codigo de salida es 0 en ese caso. Si el directorio no tiene **ninguna** carta valida,
 el generador no escribe nada (deja intacto el `deck.json` que ya existia), avisa por stderr

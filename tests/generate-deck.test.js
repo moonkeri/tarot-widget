@@ -292,9 +292,76 @@ test('un mazo incompleto avisa por stderr de las cartas que faltan', () => {
     const { errores } = ejecutar(dir);
     const aviso = errores.join('\n');
     assert.match(aviso, /faltan 77/);
+    // El aviso nombra los NOMBRES DE ARCHIVO que faltan, no los nombres
+    // visibles de las cartas: el usuario tiene que saber como llamarlas.
+    assert.match(aviso, /major-01-magician/);
+    assert.match(aviso, /minor-ace-cups/);
+    assert.match(aviso, /major-21-world/);
     // El Loco SI esta: no puede aparecer entre las que faltan.
-    assert.match(aviso, /El Mago/);
-    assert.ok(!/Faltan[^\n]*El Loco/.test(aviso), 'El Loco no deberia estar entre las que faltan');
+    assert.ok(!/Faltan[^\n]*major-00-fool/.test(aviso), 'major-00-fool no deberia estar entre las que faltan');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('el aviso de cartas que faltan lista TODOS los nombres de archivo, sin truncar', () => {
+  // Con un subconjunto conocido se puede comprobar la lista exacta.
+  const presentes = ['major-00-fool', 'major-01-magician', 'minor-ace-cups'];
+  const dir = crearDirTemporal({
+    'major-00-fool.svg': PLACEHOLDER,
+    'major-01-magician.svg': PLACEHOLDER,
+    'minor-ace-cups.svg': PLACEHOLDER
+  });
+  try {
+    const { errores } = ejecutar(dir);
+    const aviso = errores.join('\n');
+    const esperados = CARDS
+      .map((c) => c.file.replace(/\.svg$/, ''))
+      .filter((base) => !presentes.includes(base));
+
+    assert.equal(esperados.length, 75);
+    // La lista completa: sin truncar y sin elipsis.
+    assert.ok(!/\.\.\./.test(aviso), 'el aviso no deberia truncar la lista: ' + aviso);
+    assert.ok(!/el resto se puede ver/.test(aviso), 'el aviso no deberia remitir a otro fichero');
+    for (const base of esperados) {
+      assert.ok(aviso.includes(base), 'el aviso no nombra "' + base + '"');
+    }
+    // Ninguna de las que SI estan puede aparecer entre las que faltan.
+    const lineaFaltan = aviso.split('\n').find((l) => l.includes('(sin extension): ')) || '';
+    for (const base of presentes) {
+      assert.ok(
+        !lineaFaltan.includes(base),
+        'la carta "' + base + '" no deberia estar entre las que faltan'
+      );
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('el aviso de cartas que faltan usa los mismos nombres base que el README', () => {
+  const dir = crearDirTemporal({ 'major-00-fool.svg': PLACEHOLDER });
+  try {
+    const { errores } = ejecutar(dir);
+    const aviso = errores.join('\n');
+    const readme = readFileSync(join(raiz(), 'README.md'), 'utf8');
+    // Cada nombre de archivo que nombra el aviso tiene que poder copiarse
+    // tal cual del README.
+    const nombrados = aviso
+      .split('\n')
+      .filter((linea) => linea.includes('(sin extension): '))
+      .join(' ')
+      .replace(/^.*\(sin extension\): /, '')
+      .replace(/\.$/, '')
+      .split(/,\s*/)
+      .filter(Boolean);
+    assert.ok(nombrados.length > 0, 'el aviso deberia listar los nombres que faltan');
+    for (const base of nombrados) {
+      assert.ok(
+        readme.includes(base),
+        'el README no lista "' + base + '": el aviso y el README deben usar el mismo nombre'
+      );
+    }
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

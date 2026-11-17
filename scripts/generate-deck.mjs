@@ -249,30 +249,36 @@ export function generarDeck(opts) {
   //
   // El aviso va solo a stderr: stdout es el resumen del resultado y los
   // avisos de "argumento desconocido" que ya vivian ahi.
+  //
+  // Se listan los NOMBRES DE ARCHIVO que faltan (sin extension), no los
+  // nombres visibles de las cartas: lo que el usuario tiene que saber es como
+  // llamar a los archivos que va a subir. Son los mismos nombres que usa la
+  // lista del README, para poder copiar de un sitio a otro sin editar nada.
+  // La lista no se trunca: como mucho son 78 nombres y el aviso tiene que
+  // ser accionable por si mismo, sin remitir a otro fichero.
   const faltantes = cartasFaltantes(cards);
   if (faltantes.length > 0) {
-    const mensaje =
+    errores.push(
       'El mazo esta incompleto: ' + cards.length + ' de ' + CARDS.length +
-      ' cartas; faltan ' + faltantes.length + '.';
-    errores.push(mensaje);
-    if (faltantes.length <= 20) {
-      errores.push('Faltan: ' + faltantes.join(', ') + '.');
-    } else {
-      errores.push(
-        'Faltan ' + faltantes.length + ' cartas: ' +
-        faltantes.slice(0, 20).join(', ') + ', ... (el resto se puede ver con ' +
-        'npm run deck -- --cards <dir> y la tabla de scripts/card-names.mjs).'
-      );
-    }
+      ' cartas; faltan ' + faltantes.length + '.'
+    );
+    errores.push(
+      'Faltan estos ' + faltantes.length + ' archivos en "' + cardsDir + '" ' +
+      '(sin extension): ' + faltantes.join(', ') + '.'
+    );
   }
 
   return { deck: deck, stdout: salida, stderr: errores, exitCode: 0 };
 }
 
 // Cartas de la tabla canonica que no tienen ninguna imagen en el directorio.
+// Devuelve el nombre base del archivo esperado (sin extension), que es lo
+// que el usuario tiene que escribir en disco.
 function cartasFaltantes(cards) {
   const presentes = new Set(cards.map((c) => c.id));
-  return CARDS.filter((c) => !presentes.has(c.id)).map((c) => c.name);
+  return CARDS
+    .filter((c) => !presentes.has(c.id))
+    .map((c) => c.file.replace(/\.svg$/, ''));
 }
 
 function main() {

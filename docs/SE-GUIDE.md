@@ -221,8 +221,9 @@ La **lista completa de los 78 nombres de archivo** esta en el
 sin adivinar.
 
 Si el mazo esta incompleto, `npm run deck` escribe el `deck.json` igualmente y
-avisa por stderr de cuantas cartas faltan y cuales son. Si el directorio no
-tiene ninguna carta valida, no escribe nada y termina con codigo de error 1.
+avisa por stderr de cuantas cartas faltan y de como hay que llamar a cada
+archivo que falta (los nombres base de la lista del README). Si el directorio
+no tiene ninguna carta valida, no escribe nada y termina con codigo de error 1.
 
 Mientras uses los placeholders, el flujo de la tirada sigue siendo valido: solo
 cambian las ilustraciones. Si una URL de imagen no resuelve (por ejemplo, si
