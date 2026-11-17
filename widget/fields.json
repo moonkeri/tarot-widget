@@ -1,0 +1,90 @@
+{
+  "mode": {
+    "type": "dropdown",
+    "label": "Modo del widget",
+    "value": "display",
+    "options": {
+      "display": "Display (OBS)",
+      "control": "Control (pestaña de navegador)"
+    }
+  },
+  "storeKey": {
+    "type": "text",
+    "label": "Key del store",
+    "value": "tarotState"
+  },
+  "deckUrl": {
+    "type": "text",
+    "label": "URL del deck.json (solo modo control)",
+    "value": "https://TU-USUARIO.github.io/tarot-widget/deck/deck.json"
+  },
+  "cardWidth": {
+    "type": "number",
+    "label": "Ancho de carta (px)",
+    "value": 220,
+    "min": 80,
+    "max": 600,
+    "step": 10
+  },
+  "cardBorder": {
+    "type": "colorpicker",
+    "label": "Color del borde",
+    "value": "#c9a227"
+  },
+  "cardBg": {
+    "type": "colorpicker",
+    "label": "Fondo de carta",
+    "value": "#1a1a2e"
+  },
+  "textColor": {
+    "type": "colorpicker",
+    "label": "Color del texto",
+    "value": "#f5f5f5"
+  },
+  "gap": {
+    "type": "number",
+    "label": "Separacion (px)",
+    "value": 16,
+    "min": 0,
+    "max": 80,
+    "step": 2
+  },
+  "showSlotLabels": {
+    "type": "checkbox",
+    "label": "Mostrar etiquetas de posicion (Norte/Oeste...)",
+    "value": false
+  },
+  "showOrientation": {
+    "type": "checkbox",
+    "label": "Mostrar badge UP/DOWN",
+    "value": true
+  },
+  "showPlaceholder": {
+    "type": "checkbox",
+    "label": "Mostrar texto cuando no hay tirada",
+    "value": false
+  },
+  "deckStatus": {
+    "type": "text",
+    "label": "Estado del deck (diagnostico)",
+    "value": ""
+  },
+  "deckCardCount": {
+    "type": "number",
+    "label": "Cartas cargadas (diagnostico)",
+    "value": 0
+  },
+  "deckError": {
+    "type": "text",
+    "label": "Error del deck (diagnostico)",
+    "value": ""
+  },
+  "widgetName": {
+    "type": "hidden",
+    "value": "Tarot"
+  },
+  "widgetDuration": {
+    "type": "hidden",
+    "value": 0
+  }
+}
