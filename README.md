@@ -15,15 +15,15 @@ usa tal cual. Tampoco hay dependencias: las pruebas usan el runner integrado de 
 ## Estructura
 
 ```
-deck/cards/   imagenes de las cartas
-deck/deck.json  catalogo con los datos y las URLs absolutas de las 78 cartas
-widget/index.html  HTML comun a los dos widgets
-widget/styles.css  CSS comun a los dos widgets
+deck/cards/         imagenes de las cartas
+deck/deck.json      catalogo con los datos y las URLs absolutas de las 78 cartas
+widget/index.html   HTML comun a los dos widgets
+widget/styles.css   CSS comun a los dos widgets
 widget/fields.json  campos configurables de StreamElements
 widget/*.js         logica y arranque de los dos widgets
-scripts/      generadores del mazo y de los placeholders
-tests/        pruebas con node:test
-docs/         documentacion
+scripts/            generadores del mazo y de los placeholders
+tests/              pruebas con node:test
+docs/               documentacion
 ```
 
 ## El mazo y GitHub Pages

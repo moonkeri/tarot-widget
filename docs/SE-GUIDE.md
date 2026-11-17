@@ -113,11 +113,16 @@ medio**:
 5. `widget/control-app.js`
 6. `widget/bootstrap.js`
 
-`bootstrap.js` va al final porque es el unico archivo que registra el evento
-`onWidgetLoad` e inicializa el modo correcto. El tab JS es largo, pero
+`bootstrap.js` va al final porque es el archivo que registra el evento
+`onWidgetLoad` y, al dispararse, inicializa el modo correcto llamando a
+`TarotControlApp.init` o `TarotDisplayApp.init`. Esos objetos globales deben
+existir antes, asi que los cinco archivos anteriores tienen que estar
+evaluados cuando `bootstrap.js` se carga. El tab JS es largo, pero
 StreamElements lo acepta: puedes pegar los seis archivos en un unico bloque
-separado por lineas en blanco. Lo importante es conservar el orden y no
-envolver cada archivo en una etiqueta `<script>`.
+separado por lineas en blanco. Lo importante es conservar el orden, no pegar
+nada entre medio y no envolver cada archivo en una etiqueta `<script>`:
+StreamElements ya envuelve el tab JS en su propio `<script>`, pega solo el
+codigo.
 
 ### Valores de los campos
 
@@ -139,14 +144,27 @@ comparten la tirada mediante `SE_API.store`.
 
 Guarda cada widget antes de continuar.
 
+### Copiar las URLs de los widgets
+
+StreamElements no muestra la URL de un widget en un campo de texto: hay que
+copiarla desde el menu de tres puntos del widget.
+
+- En la lista de widgets del overlay, abre el menu de tres puntos del widget
+  **Tarot Display** y elige **Copy URL**. Esa es la URL del overlay con el token
+  que va en OBS.
+- Abre el menu de tres puntos del widget **Tarot Control** y elige **Copy
+  URL**. Esa es la URL del panel de control que se abre en el navegador.
+
 ## 4. Anadir la fuente de navegador en OBS
 
 1. En OBS, abre **Sources -> + -> Browser**.
 2. Ponle nombre, por ejemplo `Tarot`.
-3. En **URL**, pega la **URL del overlay** de StreamElements, no una ruta local
+3. En **URL**, pega la **URL del overlay** de StreamElements que copiaste en el
+   paso anterior (**Copy URL** del widget **Tarot Display**), no una ruta local
    ni la URL de GitHub Pages.
-4. En **Width** y **Height**, usa el tamano de tu lienzo o el area que ocupan
-   las cartas. Las imagenes se adaptan al tamano configurado.
+4. En **Width** y **Height**, usa el tamano de tu overlay (por ejemplo
+   `1280 x 720`), que es lo que espera el widget para que las cartas se escalen
+   bien.
 5. Desactiva **Shutdown source when not visible**.
 6. Desactiva **Refresh browser when scene becomes active**.
 
@@ -160,8 +178,10 @@ pantalla hasta que el display la restaure.
 
 ## 5. Abrir el panel de control
 
-1. Abre la **URL del widget control** en una pestana del navegador. Es la URL
-   del segundo Custom Widget dentro del overlay, no la URL publica del overlay.
+1. Abre la **URL del widget control** en una pestana del navegador. Para
+   obtenerla, abre el menu de tres puntos del widget **Tarot Control** en la
+   lista de widgets del overlay y elige **Copy URL**. Es la URL del segundo
+   Custom Widget dentro del overlay, no la URL publica del overlay.
 2. Comprueba que aparece el panel con los layouts, los slots, el buscador y las
    78 thumbnails.
 3. Deja esta pestana abierta durante la transmision: es el control privado y
@@ -197,8 +217,10 @@ mismo nombre base y una extension real; el generador da prioridad al archivo
 raster sobre el placeholder `.svg`.
 
 Mientras uses los placeholders, el flujo de la tirada sigue siendo valido: solo
-cambian las ilustraciones. Si una URL de imagen no resuelve, el display muestra
-un recuadro con `?` en lugar de una imagen rota.
+cambian las ilustraciones. Si una URL de imagen no resuelve (por ejemplo, si
+no has publicado las imagenes o si no has reemplazado `TU-USUARIO`), el display
+muestra un hueco con borde y el icono de imagen rota del navegador. El recuadro
+con `?` solo aparece cuando el estado no trae ninguna URL para esa carta.
 
 # Verificacion final
 
@@ -220,13 +242,17 @@ OBS abierto y el panel de control visible en otra pestana.
   El resultado debe ser `true`. La clase correcta es `.card-thumb`; no
   `.deck-card`.
 
-- [ ] **No hay campo de busqueda en el DOM.** Ejecuta:
+- [ ] **El campo de busqueda no es visible.** Ejecuta:
 
   ```js
-  document.querySelectorAll('#deck-search').length === 0
+  document.getElementById('deck-search').offsetParent === null
   ```
 
-  El resultado debe ser `true`.
+  El resultado debe ser `true`. El input esta en el HTML compartido de los dos
+  widgets; lo que se comprueba es que no sea visible, no que no exista. El input
+  queda dentro de `#control-panel`, que sigue oculto en modo display, y el CSS
+  aplica `display: none !important` a los elementos `[hidden]` que cuelgan de
+  `#tarot-root`.
 
 - [ ] **El panel de control esta oculto.** Ejecuta:
 
@@ -249,7 +275,7 @@ OBS abierto y el panel de control visible en otra pestana.
   ejecuta:
 
   ```js
-  Array.from(document.querySelectorAll('#display-layout .card-img'))
+  Array.from(document.querySelectorAll('#display-layout img.card-img'))
     .map(img => ({ src: img.src, name: img.closest('.card').querySelector('.card-name').textContent }))
   ```
 
@@ -260,8 +286,9 @@ OBS abierto y el panel de control visible en otra pestana.
   TarotControlApp._state().slots
   ```
 
-  Compara el valor `image` de cada slot con el `src` anterior. No debe haber
-  ninguna peticion a `deck.json` al asignar.
+  Compara el valor `image` de cada slot con el `src` anterior. El selector usa
+  `img.card-img` para no incluir el recuadro con `?` de las cartas que llegan
+  sin URL. No debe haber ninguna peticion a `deck.json` al asignar.
 
 > Este es el requisito central de aislamiento. Si el display cargara el
 > catalogo, una persona que inspeccionase el DOM podria ver el buscador y las
@@ -269,8 +296,9 @@ OBS abierto y el panel de control visible en otra pestana.
 
 ## B. Verificar el flujo completo en OBS
 
-- [ ] Elige el layout **3 en fila** en el panel. En OBS aparecen las tres
-  posiciones vacias de la tirada.
+- [ ] Elige el layout **3 en fila** en el panel. En OBS se reservan tres huecos
+  (no se ve nada todavia: los slots vacios son invisibles hasta que les
+  asignas una carta).
 - [ ] Escribe `luna` en el buscador. Aparece **La Luna**.
 - [ ] Selecciona el slot 1 en el panel y haz click en **La Luna**. La carta
   queda asignada a la posicion 1.
