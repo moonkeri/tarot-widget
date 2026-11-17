@@ -237,6 +237,32 @@ ninguna URL para esa carta.
 Las comprobaciones siguientes se hacen con el proyecto ya configurado. Deja
 OBS abierto y el panel de control visible en otra pestana.
 
+## Si ves un recuadro rojo en OBS
+
+Si en OBS aparece un **recuadro rojo con texto blanco**, el widget **no arranco**. Es un
+aviso deliberado, no un fallo silencioso: significa que a falta un archivo JavaScript o que
+los seis se pegaron en el orden equivocado.
+
+Los mensajes que puedes ver y que hacer:
+
+| Mensaje | Causa | Que hacer |
+|---|---|---|
+| `No se pudo cargar el display: falta display.js.` | No se pegó `display.js` en el tab JS. | Pega los seis archivos (ver el orden obligatorio mas arriba). |
+| `No se pudo cargar el display: falta deck-logic.js o TarotDeck no esta disponible.` | Falta `deck-logic.js`, o se pego **despues** de `display.js`. | Revisa que `deck-logic.js` sea el **primer** archivo del tab JS. |
+| `No se pudo cargar el panel de control: falta control-app.js.` | No se pegó `control-app.js` en el tab JS. | Pega los seis archivos. |
+| `No se pudo cargar el panel de control: falta deck-logic.js o TarotDeck no esta disponible.` | Falta `deck-logic.js`, o se pego **despues** de `control-app.js`. | Revisa que `deck-logic.js` sea el **primer** archivo del tab JS. |
+
+Tambien puedes ver el aviso si un archivo se pego con un error de JavaScript dentro: en ese
+caso el archivo siguiente no se carga y el aviso aparece por el archivo que falta.
+
+**El aviso desaparece solo cuando arreglas y vuelves a guardar el widget.** No hace falta
+reiniciar OBS.
+
+Si el recuadro no aparece pero tampoco ves cartas, el problema es otro: mira la seccion B
+(verificar el flujo completo) para confirmar que el panel de control esta funcionando.
+
+---
+
 ## A. Verificar el aislamiento del widget display
 
 > Haz estas comprobaciones en la **URL del widget display**, no en la del
