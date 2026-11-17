@@ -450,6 +450,20 @@
   // ---------- init ----------
 
   function init(fieldData) {
+    if (!deck()) {
+      if (!global.__tarotDebug) global.__tarotDebug = [];
+      var message = 'No se pudo iniciar el panel de control: falta deck-logic.js o TarotDeck no esta disponible.';
+      global.__tarotDebug.push(message);
+      var root = document.getElementById('control-panel');
+      if (root) {
+        var notice = document.createElement('pre');
+        notice.className = 'tarot-fatal-error';
+        notice.setAttribute('role', 'alert');
+        notice.textContent = message;
+        root.appendChild(notice);
+      }
+      return;
+    }
     App.fieldData = fieldData || {};
     // El layout inicial lo fija TarotDeck.DEFAULT_LAYOUT: el display usa la
     // misma constante, asi que panel y display nunca se desincronizan.

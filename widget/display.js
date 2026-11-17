@@ -5,6 +5,20 @@
     fieldData: null,
 
     init: function (fieldData) {
+      if (!global.TarotDeck) {
+        if (!global.__tarotDebug) global.__tarotDebug = [];
+        var message = 'No se pudo iniciar el display: falta deck-logic.js o TarotDeck no esta disponible.';
+        global.__tarotDebug.push(message);
+        var root = document.getElementById('display-root');
+        if (root) {
+          var notice = document.createElement('pre');
+          notice.className = 'tarot-fatal-error';
+          notice.setAttribute('role', 'alert');
+          notice.textContent = message;
+          root.appendChild(notice);
+        }
+        return;
+      }
       // NO se registra un listener propio de onWidgetLoad: el bootstrap.js
       // es el unico que lo hace y llama a init(fd) una sola vez.
       App.fieldData = fieldData || {};
