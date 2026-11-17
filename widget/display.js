@@ -32,9 +32,20 @@
 
     render: function (raw) {
       var state = global.TarotDeck.parseState(raw);
+      // parseState(null) cae al primer layout (tres-fila), pero el panel
+      // arranca en 'cruz'. Con un store vacio ambos se ven igual salvo por
+      // el hueco de filas: se usa el layout inicial del panel para que el
+      // display y el panel coincidan siempre.
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+        state.layout = 'cruz';
+      }
       var opts = {
         showSlotLabels: !!(App.fieldData && App.fieldData.showSlotLabels),
-        showOrientation: !!(App.fieldData && App.fieldData.showOrientation)
+        // Solo un false EXPLICITO oculta el badge: si StreamElements no
+        // entrega el field (por ejemplo, si el widget se creo antes de que
+        // existiera), se aplica el default de fields.json (true).
+        // renderHTML usa la misma regla (`opts.showOrientation !== false`).
+        showOrientation: !(App.fieldData && App.fieldData.showOrientation === false)
       };
       // catalog = null: el display NUNCA descarga el deck.json.
       // La URL de la imagen y el nombre vienen del slot (spec 3.3).

@@ -1,7 +1,7 @@
 /* ============================================================
    Widget de Tarot para Twitch - estilos comunes a los dos modos.
    El CSS se pega en el tab CSS de StreamElements. Los valores
-   entre llaves dobles son fields del widget ({{fieldName}}).
+   configurables se interpolan con llaves dobles, p. ej. {{cardWidth}}.
    ============================================================ */
 
 /* ---------- Raiz comun ---------- */

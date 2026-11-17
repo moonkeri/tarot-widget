@@ -76,7 +76,7 @@
   },
   "deckError": {
     "type": "text",
-    "label": "Error del deck (diagnostico)",
+    "label": "Avisos del deck (diagnostico)",
     "value": ""
   },
   "widgetName": {

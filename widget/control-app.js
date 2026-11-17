@@ -20,7 +20,13 @@
     // Orden visual del mazo (lo cambia el boton Barajar).
     order: [],
     // Aviso a mostrar en #search-count (deck invalido o cartas omitidas).
-    notice: ''
+    notice: '',
+    // Error al guardar en el store. Tiene prioridad sobre `notice` y no se
+    // borra al filtrar: el estado local puede no estar en el store.
+    saveError: '',
+    // No se pudo recuperar la tirada del store. Tambien persistente: el
+    // aviso del deck, al cargarse, no debe taparlo.
+    restoreError: ''
   };
 
   // ---------- utilidades ----------
@@ -80,8 +86,43 @@
       log('SE_API.store no disponible: no se pudo guardar el estado.');
       return;
     }
-    api.store.set(storeKey(), payload);
-    log('Estado guardado en ' + storeKey() + ' (' + Object.keys(payload.slots).length + ' slots).');
+    var slots = Object.keys(payload.slots).length;
+    var resultado;
+    try {
+      resultado = api.store.set(storeKey(), payload);
+    } catch (err) {
+      // store.set puede lanzar de forma sincrona.
+      onStoreWriteError(err);
+      return;
+    }
+    // El exito SOLO se registra cuando la escritura se sabe fallida: nunca
+    // se afirma "guardado" antes de conocer el resultado (spec 9: un fallo
+    // al guardar debe avisar y conservar el estado local).
+    if (!resultado || typeof resultado.then !== 'function') {
+      // Algunas versiones de la API de SE no devuelven una promesa. En ese
+      // caso no hay forma de confirmar la escritura: se avisa en vez de
+      // afirmar un exito que no se ha podido comprobar.
+      App.saveError = 'El store no confirmo la escritura del estado.';
+      log('El store no confirmo la escritura de ' + storeKey() + ' (' + slots + ' slots).');
+      showNotice(App.saveError);
+      return;
+    }
+    resultado.then(function () {
+      // Solo una escritura confirmada deja el aviso de error obsoleto.
+      App.saveError = '';
+      log('Estado guardado en ' + storeKey() + ' (' + slots + ' slots).');
+    }, function (err) {
+      onStoreWriteError(err);
+    });
+  }
+
+  // Fallo al escribir en el store: se avisa y se conserva el estado local
+  // (spec 9). El estado en memoria sigue siendo el ultimo valido.
+  function onStoreWriteError(err) {
+    var detalle = String(err && err.message ? err.message : err);
+    App.saveError = 'No se pudo guardar el estado: ' + detalle;
+    showNotice(App.saveError);
+    log(App.saveError);
   }
 
   // ---------- catalogo ----------
@@ -173,9 +214,11 @@
     }
     grid.innerHTML = html;
     if (count) {
-      // El aviso de deck (cartas omitidas o error) tiene prioridad sobre el
-      // conteo: si no, el conteo lo taparia en el siguiente render.
-      count.textContent = App.notice || ('Mostrando ' + filtradas.length + ' / ' + App.catalog.length);
+      // Prioridad: el error de guardar (el estado local puede no estar en el
+      // store), luego el de no poder recuperar la tirada, luego el aviso del
+      // deck (cartas omitidas o error). Solo si no hay ninguno, el conteo.
+      count.textContent = App.saveError || App.restoreError || App.notice ||
+        ('Mostrando ' + filtradas.length + ' / ' + App.catalog.length);
     }
   }
 
@@ -343,13 +386,23 @@
     if (!api || typeof api.setField !== 'function') return;
     api.setField('deckStatus', result.ok ? 'ok' : 'error', false);
     api.setField('deckCardCount', result.cards.length, false);
+    // deckError lleva los avisos del deck: el error cuando el deck NO es
+    // valido, y las cartas omitidas cuando si lo es pero incompletas. En el
+    // segundo caso deckStatus sigue siendo 'ok', asi que el label del field
+    // dice "Avisos del deck" y no "Error del deck".
     api.setField('deckError', result.errors.join(' | '), false);
   }
 
-  function showDeckError(message) {
+  // Muestra un aviso en #search-count. El aviso tiene prioridad sobre el
+  // conteo "Mostrando X / N" hasta que el usuario filtre el mazo.
+  function showNotice(message) {
     App.notice = message;
     var count = byId('search-count');
     if (count) count.textContent = message;
+  }
+
+  function showDeckError(message) {
+    showNotice(message);
     log('Error del deck: ' + message);
   }
 
@@ -404,6 +457,8 @@
     App.selectedSlot = null;
     App.filterText = '';
     App.notice = '';
+    App.saveError = '';
+    App.restoreError = '';
 
     bindEvents();
     log('Panel de control inicializado.');
@@ -422,6 +477,18 @@
         }
         App.state = deck().parseState(value);
         log('Tirada restaurada desde el store (' + Object.keys(App.state.slots).length + ' slots).');
+      }).catch(function (err) {
+        // Si el store falla (cuota, red), la tirada en curso no se puede
+        // recuperar. NO debe cortarse la cadena: si no, el mazo tampoco se
+        // pintaria y el usuario veria un panel vacio sin explicacion.
+        // Se avisa, se sigue con un estado vacio del layout activo y el
+        // panel sigue siendo utilizable.
+        App.state = deck().emptyState(App.state && App.state.layout ? App.state.layout : 'cruz');
+        var detalle = String(err && err.message ? err.message : err);
+        // Es un aviso propio, no el del deck: la carga del mazo puede
+        // escribirse despues y no debe pisar este mensaje.
+        App.restoreError = 'No se pudo recuperar la tirada del store: ' + detalle;
+        log(App.restoreError);
       })
       : Promise.resolve();
 
