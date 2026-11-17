@@ -1,0 +1,118 @@
+(function (global) {
+  'use strict';
+
+  var Deck = global.TarotDeck;
+
+  function escapeHTML(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function findCard(catalog, cardId) {
+    if (!catalog) return null;
+    for (var i = 0; i < catalog.length; i++) {
+      if (catalog[i].id === cardId) return catalog[i];
+    }
+    return null;
+  }
+
+  function resolveCards(state, catalog) {
+    var layout = Deck.getLayout(state.layout);
+    if (!layout) return [];
+    var out = [];
+    for (var i = 0; i < layout.slots.length; i++) {
+      var slot = layout.slots[i];
+      var assigned = state.slots ? state.slots[slot.id] : null;
+      if (!assigned) {
+        out.push({
+          slotId: slot.id,
+          col: slot.col,
+          row: slot.row,
+          label: slot.label,
+          cardId: null,
+          name: null,
+          image: null,
+          orientation: 'up',
+          missing: false,
+          empty: true
+        });
+        continue;
+      }
+      // La imagen y el nombre vienen del slot. El catalogo es solo un
+      // fallback opcional para el nombre: el display nunca lo necesita.
+      var fallback = findCard(catalog, assigned.cardId);
+      out.push({
+        slotId: slot.id,
+        col: slot.col,
+        row: slot.row,
+        label: slot.label,
+        cardId: assigned.cardId,
+        name: assigned.name || (fallback ? fallback.name : assigned.cardId),
+        image: assigned.image || null,
+        orientation: assigned.orientation,
+        missing: !assigned.image,
+        empty: false
+      });
+    }
+    return out;
+  }
+
+  function renderHTML(state, catalog, opts) {
+    opts = opts || {};
+    var showSlotLabels = !!opts.showSlotLabels;
+    var showOrientation = opts.showOrientation !== false;
+    var resolved = resolveCards(state, catalog);
+    var layout = Deck.getLayout(state.layout);
+    if (!layout) return '';
+
+    var partes = [];
+    for (var i = 0; i < resolved.length; i++) {
+      var r = resolved[i];
+      var clases = 'slot';
+      if (r.empty) clases += ' slot--empty';
+      if (r.missing) clases += ' slot--missing';
+
+      var style = 'grid-column:' + r.col + ';grid-row:' + r.row + ';';
+      var html = '<div class="' + clases + '" style="' + style + '" data-slot="' + escapeHTML(r.slotId) + '">';
+
+      if (r.empty) {
+        html += '</div>';
+        partes.push(html);
+        continue;
+      }
+
+      html += '<div class="card">';
+      if (r.missing) {
+        html += '<div class="card-img card-img--missing" aria-hidden="true">?</div>';
+      } else {
+        html += '<img class="card-img' + (r.orientation === 'down' ? ' card-img--down' : '') +
+          '" src="' + escapeHTML(r.image) + '" alt="" />';
+      }
+      html += '<div class="card-meta">';
+      if (showSlotLabels) {
+        html += '<span class="card-slot-label">' + escapeHTML(r.label) + '</span>';
+      }
+      html += '<span class="card-name">' + escapeHTML(r.name) + '</span>';
+      if (showOrientation) {
+        // La orientacion viene del estado ya validado por parseState, pero se
+        // escusa igual antes de meterla en un atributo.
+        var orientacion = r.orientation === 'down' ? 'down' : 'up';
+        html += '<span class="card-orientation card-orientation--' + orientacion + '">' +
+          (orientacion === 'down' ? 'DOWN' : 'UP') + '</span>';
+      }
+      html += '</div></div></div>';
+      partes.push(html);
+    }
+    return partes.join('');
+  }
+
+  global.TarotDisplay = {
+    resolveCards: resolveCards,
+    renderHTML: renderHTML,
+    escapeHTML: escapeHTML
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
