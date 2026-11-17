@@ -6,12 +6,22 @@ import {
   rmSync,
   writeFileSync,
   copyFileSync,
-  readdirSync
+  readdirSync,
+  existsSync,
+  readFileSync
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 import { CARDS_DIR, generarDeck } from '../scripts/generate-deck.mjs';
+import { CARDS } from '../scripts/card-names.mjs';
+
+// Raiz del repositorio, para lanzar el script como proceso real.
+function raiz() {
+  return fileURLToPath(new URL('..', import.meta.url));
+}
 
 // Estas pruebas ejercitan el generador sobre directorios temporales: nunca
 // tocan el deck/cards/ real, que es el que usa el streamer.
@@ -23,6 +33,19 @@ function crearDirTemporal(archivos) {
   const dir = mkdtempSync(join(tmpdir(), 'tarot-deck-'));
   for (const [nombre, contenido] of Object.entries(archivos)) {
     writeFileSync(join(dir, nombre), contenido || PLACEHOLDER, 'utf8');
+  }
+  return dir;
+}
+
+// Crea un directorio temporal con las 78 cartas de la tabla (nombres de la
+// tabla compartida, extension .svg) y lo devuelve.
+//
+// Se usa en las pruebas que necesitan un mazo completo para que la unica
+// salida posible sea la del script y no el aviso de mazo incompleto.
+function crearMazoCompleto() {
+  const dir = mkdtempSync(join(tmpdir(), 'tarot-deck-'));
+  for (const card of CARDS) {
+    writeFileSync(join(dir, card.file), PLACEHOLDER, 'utf8');
   }
   return dir;
 }
@@ -181,7 +204,8 @@ test('un flag conocido sin valor avisa que le falta el valor', () => {
 });
 
 test('los argumentos conocidos no se reportan como desconocidos', () => {
-  const dir = crearDirTemporal({ 'major-00-fool.svg': PLACEHOLDER });
+  // Mazo completo: asi el unico aviso posible seria el de los argumentos.
+  const dir = crearMazoCompleto();
   try {
     const { errores } = ejecutar(dir, ['--base-url', 'https://mia.github.io/mazo/']);
     assert.equal(errores.length, 0, 'no deberia haber avisos: ' + errores.join('\n'));
@@ -191,7 +215,8 @@ test('los argumentos conocidos no se reportan como desconocidos', () => {
 });
 
 test('el valor de un argumento conocido no se reporta como desconocido', () => {
-  const dir = crearDirTemporal({ 'major-00-fool.svg': PLACEHOLDER });
+  // Mazo completo: asi el unico aviso posible seria el de los argumentos.
+  const dir = crearMazoCompleto();
   try {
     const { errores } = ejecutar(dir, [
       '--base-url', 'https://mia.github.io/mazo/',
@@ -224,4 +249,208 @@ test('el mazo completo de placeholders genera 78 cartas sin avisos', () => {
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+// El resumen final: "78 cartas - 78 imagenes - 0 omitidas".
+
+test('el resumen final indica cartas, imagenes y omitidas', () => {
+  const dir = crearDirTemporal({
+    'major-00-fool.svg': PLACEHOLDER,
+    'minor-ace-cups.svg': PLACEHOLDER
+  });
+  try {
+    const { salida } = ejecutar(dir);
+    const resumen = salida.join('\n');
+    assert.match(resumen, /2 cartas - 2 imagenes - 0 omitidas/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('el resumen final cuenta como omitidas las imagenes sin nombre valido', () => {
+  const dir = crearDirTemporal({
+    'major-00-fool.svg': PLACEHOLDER,
+    'major-00-fool.jpg': PLACEHOLDER,
+    'nota.txt': 'esto no es una carta'
+  });
+  try {
+    const { salida, deck } = ejecutar(dir);
+    const resumen = salida.join('\n');
+    // El duplicado no cuenta como imagen, solo el archivo ganador.
+    assert.match(resumen, /1 cartas - 1 imagenes - 1 omitidas/);
+    assert.equal(deck.cards.length, 1);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// El mazo incompleto: avisa por stderr pero genera el archivo igualmente.
+
+test('un mazo incompleto avisa por stderr de las cartas que faltan', () => {
+  const dir = crearDirTemporal({ 'major-00-fool.svg': PLACEHOLDER });
+  try {
+    const { errores } = ejecutar(dir);
+    const aviso = errores.join('\n');
+    assert.match(aviso, /faltan 77/);
+    // El Loco SI esta: no puede aparecer entre las que faltan.
+    assert.match(aviso, /El Mago/);
+    assert.ok(!/Faltan[^\n]*El Loco/.test(aviso), 'El Loco no deberia estar entre las que faltan');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('un mazo incompleto nombra la diferencia y genera el archivo de todos modos', () => {
+  const dir = crearDirTemporal({ 'major-00-fool.svg': PLACEHOLDER });
+  try {
+    const { deck, salida, out } = ejecutar(dir);
+    assert.equal(deck.cards.length, 1);
+    assert.ok(existsSync(out), 'el deck.json deberia haberse escrito');
+    const escrito = JSON.parse(readFileSync(out, 'utf8'));
+    assert.equal(escrito.cards.length, 1);
+    // El resumen sale por stdout: el deck incompleto es un dato, no un error.
+    assert.match(salida.join('\n'), /1 cartas - 1 imagenes - 0 omitidas/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('un mazo incompleto con archivos sobrantes avisa de las dos diferencias', () => {
+  const dir = crearDirTemporal({
+    'major-00-fool.svg': PLACEHOLDER,
+    'basura.png': PLACEHOLDER
+  });
+  try {
+    const { errores, salida } = ejecutar(dir);
+    const aviso = errores.join('\n');
+    assert.match(aviso, /faltan 77/);
+    assert.match(salida.join('\n'), /1 cartas - 1 imagenes - 1 omitidas/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('un mazo incompleto avisa de la diferencia por stderr y no por stdout', () => {
+  const dir = crearDirTemporal({ 'major-00-fool.svg': PLACEHOLDER });
+  try {
+    const { salida, errores } = ejecutar(dir);
+    assert.match(errores.join('\n'), /faltan 77/, 'stderr no avisa de las que faltan');
+    // stdout es el resumen del resultado: no se ensucia con avisos.
+    assert.ok(
+      !/faltan/i.test(salida.join('\n')),
+      'stdout deberia traer solo el resumen: ' + salida.join('\n')
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// El caso limite: 0 cartas validas.
+
+test('sin cartas validas el generador avisa por stderr y devuelve codigo 1', () => {
+  const dir = crearDirTemporal({});
+  try {
+    const resultado = generarDeck({
+      cards: dir,
+      out: join(dir, 'deck.json'),
+      baseUrl: 'https://TU-USUARIO.github.io/tarot-widget/deck/',
+      argv: [],
+      stdout: [],
+      stderr: []
+    });
+    assert.equal(resultado.exitCode, 1, 'deberia devolver codigo de salida 1');
+    assert.match(resultado.stderr.join('\n'), /0 cartas/i);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('sin cartas validas no se escribe ningun deck.json', () => {
+  const dir = crearDirTemporal({});
+  const out = join(dir, 'deck.json');
+  try {
+    generarDeck({
+      cards: dir,
+      out: out,
+      baseUrl: 'https://TU-USUARIO.github.io/tarot-widget/deck/',
+      argv: [],
+      stdout: [],
+      stderr: []
+    });
+    assert.ok(!existsSync(out), 'no deberia haberse escrito el deck.json');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('sin cartas validas no se borra el deck.json que ya existia', () => {
+  const dir = crearDirTemporal({});
+  const out = join(dir, 'deck.json');
+  const contenido = '{"version":1,"cards":[{"id":"fool"}]}\n';
+  writeFileSync(out, contenido, 'utf8');
+  try {
+    generarDeck({
+      cards: dir,
+      out: out,
+      baseUrl: 'https://TU-USUARIO.github.io/tarot-widget/deck/',
+      argv: [],
+      stdout: [],
+      stderr: []
+    });
+    assert.ok(existsSync(out), 'el deck.json anterior deberia seguir en su sitio');
+    assert.equal(readFileSync(out, 'utf8'), contenido, 'el deck.json anterior no deberia cambiar');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('con 0 cartas validas el codigo de salida del script es 1', () => {
+  const dir = crearDirTemporal({});
+  try {
+    const resultado = spawnSync(
+      process.execPath,
+      [join(raiz(), 'scripts', 'generate-deck.mjs'), '--cards', dir, '--out', join(dir, 'deck.json')],
+      { encoding: 'utf8' }
+    );
+    assert.equal(resultado.status, 1, 'el proceso deberia terminar con codigo 1');
+    assert.match(resultado.stderr, /0 cartas/i);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('con un mazo parcial el codigo de salida del script es 0', () => {
+  const dir = crearDirTemporal({ 'major-00-fool.svg': PLACEHOLDER });
+  try {
+    const resultado = spawnSync(
+      process.execPath,
+      [join(raiz(), 'scripts', 'generate-deck.mjs'), '--cards', dir, '--out', join(dir, 'deck.json')],
+      { encoding: 'utf8' }
+    );
+    assert.equal(resultado.status, 0, 'el proceso deberia terminar con codigo 0');
+    assert.ok(existsSync(join(dir, 'deck.json')), 'el deck.json deberia existir');
+    assert.match(resultado.stderr, /faltan 77/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// La documentacion del flujo de carga: el README tiene que listar los 78
+// nombres de archivo esperados para que el usuario no tenga que adivinar.
+
+test('el README lista los 78 nombres de archivo esperados', () => {
+  const readme = readFileSync(join(raiz(), 'README.md'), 'utf8');
+  const faltan = [];
+  for (const card of CARDS) {
+    const base = card.file.replace(/\.svg$/, '');
+    if (!readme.includes(base)) faltan.push(base);
+  }
+  assert.deepEqual(faltan, [], 'el README no lista estos nombres: ' + faltan.join(', '));
+});
+
+test('el README explica que hay que actualizar el baseUrl si cambia el repositorio', () => {
+  const readme = readFileSync(join(raiz(), 'README.md'), 'utf8');
+  assert.match(readme, /baseUrl/);
+  assert.match(readme, /npm run deck/);
+  assert.match(readme, /TU-USUARIO/);
 });

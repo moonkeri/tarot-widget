@@ -40,6 +40,111 @@ Antes de publicar, reemplaza `TU-USUARIO` por tu usuario de GitHub en:
 
 Despues ejecuta `npm run deck` para regenerar `deck/deck.json` y publica ambos cambios.
 
+## Cargar tus imagenes reales
+
+El repositorio incluye 78 placeholders SVG de ejemplo. Sirven para calibrar el diseno
+en OBS, pero no son la baraja final: tu mazo son las 78 ilustraciones que vas a subir.
+
+El flujo es este:
+
+```bash
+# 1. Copia tus 78 archivos a deck/cards/ con los nombres de la lista de abajo.
+#    Si conservas los placeholders, puedes dejarlos: el generador da prioridad
+#    a la imagen real (.jpg/.jpeg/.png/.webp) sobre el placeholder .svg.
+# 2. Regenera el deck.json (las URLs de imagen son absolutas)
+npm run deck
+# 3. Sube los cambios a GitHub
+git add deck/ && git commit -m "feat: mazo real" && git push
+```
+
+El paso 2 debe imprimir:
+
+```
+78 cartas - 78 imagenes - 0 omitidas
+```
+
+### Los 78 nombres de archivo esperados
+
+El **nombre base** (sin extension) tiene que coincidir exactamente con la lista. La
+extension puede ser `.jpg`, `.jpeg`, `.png`, `.webp` o `.svg`.
+
+Arcana mayores (22):
+
+```
+major-00-fool            major-11-justice
+major-01-magician        major-12-hanged-man
+major-02-high-priestess  major-13-death
+major-03-empress         major-14-temperance
+major-04-emperor         major-15-devil
+major-05-hierophant      major-16-tower
+major-06-lovers          major-17-star
+major-07-chariot         major-18-moon
+major-08-strength        major-19-sun
+major-09-hermit          major-20-judgement
+major-10-wheel-of-fortune major-21-world
+```
+
+Arcana menores (56): `minor-<rank>-<palo>`, con los palos `cups`, `coins`, `swords` y
+`wands`, y los ranks `ace`, `two`, `three`, `four`, `five`, `six`, `seven`, `eight`,
+`nine`, `ten`, `page`, `knight`, `queen`, `king`.
+
+```
+minor-ace-cups      minor-two-cups      minor-three-cups    minor-four-cups
+minor-five-cups     minor-six-cups      minor-seven-cups    minor-eight-cups
+minor-nine-cups     minor-ten-cups      minor-page-cups     minor-knight-cups
+minor-queen-cups    minor-king-cups
+
+minor-ace-coins     minor-two-coins     minor-three-coins   minor-four-coins
+minor-five-coins    minor-six-coins     minor-seven-coins   minor-eight-coins
+minor-nine-coins    minor-ten-coins     minor-page-coins    minor-knight-coins
+minor-queen-coins   minor-king-coins
+
+minor-ace-swords    minor-two-swords    minor-three-swords  minor-four-swords
+minor-five-swords   minor-six-swords    minor-seven-swords  minor-eight-swords
+minor-nine-swords   minor-ten-swords    minor-page-swords   minor-knight-swords
+minor-queen-swords  minor-king-swords
+
+minor-ace-wands     minor-two-wands     minor-three-wands   minor-four-wands
+minor-five-wands    minor-six-wands     minor-seven-wands   minor-eight-wands
+minor-nine-wands    minor-ten-wands     minor-page-wands    minor-knight-wands
+minor-queen-wands   minor-king-wands
+```
+
+Si tu mazo tiene las cartas en otro orden o con otros nombres, renombralas: el generador
+mapea por nombre de archivo, no por orden de lectura.
+
+### Si el mazo esta incompleto
+
+Puedes subir las imagenes **de a poco**: el generador escribe el `deck.json` igualmente y
+avisa por stderr de cuantas cartas faltan y cuales son:
+
+```
+El mazo esta incompleto: 40 de 78 cartas; faltan 38.
+Faltan 38 cartas: ...
+```
+
+El codigo de salida es 0 en ese caso. Si el directorio no tiene **ninguna** carta valida,
+el generador no escribe nada (deja intacto el `deck.json` que ya existia), avisa por stderr
+y termina con codigo de salida 1.
+
+### Opciones del generador
+
+```bash
+node scripts/generate-deck.mjs [--base-url <url>] [--out <ruta>] [--cards <dir>]
+```
+
+- `--cards <dir>`: de donde leer las imagenes (por defecto `deck/cards`).
+- `--out <ruta>`: donde escribir el `deck.json` (por defecto `deck/deck.json`).
+- `--base-url <url>`: el prefijo de las URLs de imagen del `deck.json`.
+
+Las URLs de imagen del `deck.json` son **absolutas** porque el widget se sirve desde
+`streamelements.com`, no desde GitHub Pages: una ruta relativa no resolveria ahi.
+
+> **Si cambias el nombre del repositorio o tu usuario de GitHub**, actualiza el `baseUrl`
+> de `scripts/card-names.mjs` y vuelve a correr `npm run deck`: el `deck.json` guarda las
+> URLs completas, asi que si no lo regeneras las imagenes seguiran apuntando al sitio
+> anterior.
+
 ## Desarrollo
 
 ```bash

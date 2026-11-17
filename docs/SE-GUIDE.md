@@ -216,6 +216,14 @@ Si mantienes los nombres originales, puedes anadir una imagen raster con el
 mismo nombre base y una extension real; el generador da prioridad al archivo
 raster sobre el placeholder `.svg`.
 
+La **lista completa de los 78 nombres de archivo** esta en el
+[README](../README.md#cargar-tus-imagenes-reales), para que puedas renombrar
+sin adivinar.
+
+Si el mazo esta incompleto, `npm run deck` escribe el `deck.json` igualmente y
+avisa por stderr de cuantas cartas faltan y cuales son. Si el directorio no
+tiene ninguna carta valida, no escribe nada y termina con codigo de error 1.
+
 Mientras uses los placeholders, el flujo de la tirada sigue siendo valido: solo
 cambian las ilustraciones. Si una URL de imagen no resuelve (por ejemplo, si
 no has publicado las imagenes o si no has reemplazado `TU-USUARIO`), el display

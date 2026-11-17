@@ -6,6 +6,14 @@
 //
 // Uso:
 //   node scripts/generate-deck.mjs [--base-url <url>] [--out <ruta>] [--cards <dir>]
+//
+// Comportamiento:
+//   - Con 78 cartas validas: escribe el deck.json y sale con codigo 0.
+//   - Con menos de 78: escribe el deck.json igualmente (para poder subir las
+//     imagenes de a poco), avisa por stderr de cuantas faltan y por cuales, y
+//     sale con codigo 0.
+//   - Con 0 cartas validas: NO escribe el deck.json (no se pisa el que ya
+//     existia), avisa por stderr y sale con codigo 1.
 
 import { readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -214,15 +222,57 @@ export function generarDeck(opts) {
     return ia - ib;
   });
 
+  // Sin ninguna carta valida no se escribe nada: un deck.json vacio dejaria
+  // el widget sin mazo y, peor, destrozaria el deck.json bueno que ya
+  // existiera. Se avisa y el script termina con codigo de error.
+  if (cards.length === 0) {
+    const mensaje =
+      '0 cartas validas en "' + cardsDir + '": no se ha escrito "' + outPath + '". ' +
+      'Comprueba que los archivos se llamen como la tabla de cartas ' +
+      '(major-NN-slug, minor-<rank>-<palo>).';
+    errores.push(mensaje);
+    return { deck: null, stdout: salida, stderr: errores, exitCode: 1 };
+  }
+
   const deck = buildDeck(cards, baseUrl);
   writeDeck(outPath, deck);
 
-  salida.push(cards.length + ' cartas escritas en ' + outPath);
-  if (omitidas.length) {
-    salida.push(omitidas.length + ' archivo(s) omitido(s).');
+  // Resumen: cuantas cartas, cuantas imagenes y cuantos archivos se omitieron.
+  const resumen =
+    cards.length + ' cartas - ' + cards.length + ' imagenes - ' +
+    omitidas.length + ' omitidas';
+  salida.push(resumen);
+
+  // El mazo incompleto no es un error: el archivo se genera igualmente para
+  // que el usuario pueda subir las imagenes de a poco. Pero se avisa por
+  // stderr de la diferencia y de las cartas que faltan.
+  //
+  // El aviso va solo a stderr: stdout es el resumen del resultado y los
+  // avisos de "argumento desconocido" que ya vivian ahi.
+  const faltantes = cartasFaltantes(cards);
+  if (faltantes.length > 0) {
+    const mensaje =
+      'El mazo esta incompleto: ' + cards.length + ' de ' + CARDS.length +
+      ' cartas; faltan ' + faltantes.length + '.';
+    errores.push(mensaje);
+    if (faltantes.length <= 20) {
+      errores.push('Faltan: ' + faltantes.join(', ') + '.');
+    } else {
+      errores.push(
+        'Faltan ' + faltantes.length + ' cartas: ' +
+        faltantes.slice(0, 20).join(', ') + ', ... (el resto se puede ver con ' +
+        'npm run deck -- --cards <dir> y la tabla de scripts/card-names.mjs).'
+      );
+    }
   }
 
-  return { deck: deck, stdout: salida, stderr: errores };
+  return { deck: deck, stdout: salida, stderr: errores, exitCode: 0 };
+}
+
+// Cartas de la tabla canonica que no tienen ninguna imagen en el directorio.
+function cartasFaltantes(cards) {
+  const presentes = new Set(cards.map((c) => c.id));
+  return CARDS.filter((c) => !presentes.has(c.id)).map((c) => c.name);
 }
 
 function main() {
@@ -238,10 +288,11 @@ function main() {
   for (const linea of resultado.stderr) {
     console.error(linea);
   }
+  return resultado.exitCode || 0;
 }
 
 // main() solo se ejecuta cuando el script se invoca directamente: importar el
 // modulo (por ejemplo desde una prueba) no debe generar nada.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  main();
+  process.exitCode = main();
 }
