@@ -1,7 +1,12 @@
 (function (global) {
   'use strict';
 
-  var Deck = global.TarotDeck;
+  // TarotDeck se resuelve de forma perezosa, en el momento de usarlo, y no
+  // al evaluar el script. Asi el orden de carga de los scripts del widget no
+  // importa: display-logic.js puede pegarse antes que deck-logic.js.
+  function deck() {
+    return global.TarotDeck;
+  }
 
   function escapeHTML(s) {
     return String(s == null ? '' : s)
@@ -20,7 +25,15 @@
     return null;
   }
 
+  // La orientacion solo admite 'up' o 'down'. Cualquier otro valor se
+  // normaliza a 'up' para que resolveCards y renderHTML nunca discrepen.
+  function normalizeOrientation(orientation) {
+    return orientation === 'down' ? 'down' : 'up';
+  }
+
   function resolveCards(state, catalog) {
+    var Deck = deck();
+    if (!Deck) return [];
     var layout = Deck.getLayout(state.layout);
     if (!layout) return [];
     var out = [];
@@ -53,7 +66,7 @@
         cardId: assigned.cardId,
         name: assigned.name || (fallback ? fallback.name : assigned.cardId),
         image: assigned.image || null,
-        orientation: assigned.orientation,
+        orientation: normalizeOrientation(assigned.orientation),
         missing: !assigned.image,
         empty: false
       });
@@ -65,6 +78,8 @@
     opts = opts || {};
     var showSlotLabels = !!opts.showSlotLabels;
     var showOrientation = opts.showOrientation !== false;
+    var Deck = deck();
+    if (!Deck) return '';
     var resolved = resolveCards(state, catalog);
     var layout = Deck.getLayout(state.layout);
     if (!layout) return '';
@@ -98,11 +113,9 @@
       }
       html += '<span class="card-name">' + escapeHTML(r.name) + '</span>';
       if (showOrientation) {
-        // La orientacion viene del estado ya validado por parseState, pero se
-        // escusa igual antes de meterla en un atributo.
-        var orientacion = r.orientation === 'down' ? 'down' : 'up';
-        html += '<span class="card-orientation card-orientation--' + orientacion + '">' +
-          (orientacion === 'down' ? 'DOWN' : 'UP') + '</span>';
+        // r.orientation ya viene normalizada por resolveCards.
+        html += '<span class="card-orientation card-orientation--' + r.orientation + '">' +
+          (r.orientation === 'down' ? 'DOWN' : 'UP') + '</span>';
       }
       html += '</div></div></div>';
       partes.push(html);

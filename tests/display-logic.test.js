@@ -11,6 +11,14 @@ function cargar(namespaces) {
   return ctx.window;
 }
 
+// Carga un archivo del widget dentro de una ventana ya existente, para poder
+// comprobar que el orden de carga de los scripts no importa.
+function cargarEn(win, archivo) {
+  const src = readFileSync(new URL('../widget/' + archivo, import.meta.url), 'utf8');
+  new Function('window', src)(win);
+  return win;
+}
+
 const W = () => cargar(['deck-logic.js', 'display-logic.js']);
 
 const CATALOG = [
@@ -107,8 +115,19 @@ test('renderHTML aplica la clase de rotacion solo a la imagen', () => {
   assert.ok(html.includes('card-img--down'));
   const imgTag = html.match(/<img[^>]*>/)[0];
   assert.ok(imgTag.includes('card-img--down'));
-  // el nombre no va dentro del elemento rotado
-  assert.ok(!/<div class="card-img--down">[^]*?El Loco/.test(html));
+  // la clase de rotacion aparece una sola vez: en la imagen
+  assert.equal((html.match(/card-img--down/g) || []).length, 1);
+  // la etiqueta que lleva la rotacion es el <img>, no un contenedor: por
+  // definición no puede contener el nombre de la carta
+  const rotada = html.match(/<[a-zA-Z][^>]*card-img--down[^>]*>/);
+  assert.ok(rotada, 'no hay ninguna etiqueta con la clase de rotacion');
+  assert.ok(/^<img\b/.test(rotada[0]), 'la rotacion no esta en un <img>');
+  assert.ok(!rotada[0].includes('El Loco'));
+  // el nombre va en su propio span y aparece una sola vez
+  assert.ok(html.includes('<span class="card-name">El Loco</span>'));
+  assert.equal((html.match(/El Loco/g) || []).length, 1);
+  // el nombre se renderiza despues de la imagen rotada, no dentro
+  assert.ok(html.indexOf('El Loco') > html.indexOf(rotada[0]));
 });
 
 test('renderHTML muestra el nombre de la carta', () => {
@@ -191,4 +210,38 @@ test('renderHTML posiciona los slots con las coordenadas del layout', () => {
     showOrientation: false
   });
   assert.ok(html.includes('grid-column: 2') || html.includes('grid-column:2'));
+});
+
+test('resolveCards normaliza la orientacion a up o down', () => {
+  const { TarotDisplay } = W();
+  const res = TarotDisplay.resolveCards(
+    estado({ n: slot('fool', 'El Loco', 'cards/fool.svg', 'DOWN') }),
+    null
+  );
+  assert.equal(res.find((r) => r.slotId === 'n').orientation, 'up');
+});
+
+test('resolveCards y renderHTML coinciden en la orientacion', () => {
+  const { TarotDisplay } = W();
+  const st = estado({ n: slot('fool', 'El Loco', 'cards/fool.svg', 'raro') });
+  const res = TarotDisplay.resolveCards(st, null);
+  const orientacion = res.find((r) => r.slotId === 'n').orientation;
+  const html = TarotDisplay.renderHTML(st, null, { showSlotLabels: false, showOrientation: true });
+  assert.ok(orientacion === 'up' || orientacion === 'down');
+  assert.ok(html.includes('card-orientation--' + orientacion));
+});
+
+test('display-logic funciona aunque se cargue antes que deck-logic', () => {
+  const win = { };
+  cargarEn(win, 'display-logic.js');
+  assert.ok(win.TarotDisplay);
+  // TarotDeck todavia no existe: display-logic no debe romperse al cargarse
+  assert.equal(typeof win.TarotDisplay.resolveCards, 'function');
+  cargarEn(win, 'deck-logic.js');
+  const res = win.TarotDisplay.resolveCards(
+    { layout: 'cruz', slots: { n: slot('fool', 'El Loco', 'cards/fool.svg') }, updatedAt: 0 },
+    null
+  );
+  assert.equal(res.length, 5);
+  assert.equal(res.find((r) => r.slotId === 'n').name, 'El Loco');
 });
