@@ -33,8 +33,17 @@ test('assignCard guarda tambien name e image en el slot', () => {
 test('assignCard no muta el estado original', () => {
   const { TarotControl, TarotDeck } = W();
   const original = TarotDeck.emptyState('cruz');
-  TarotControl.assignCard(original, 'n', FOOL);
+  const result = TarotControl.assignCard(original, 'n', FOOL);
   assert.deepEqual(original.slots, {});
+  assert.notEqual(result, original);
+});
+
+test('assignCard ignora una carta sin cardId', () => {
+  const { TarotControl, TarotDeck } = W();
+  const original = TarotDeck.emptyState('cruz');
+  const result = TarotControl.assignCard(original, 'n', { name: 'X' });
+  assert.deepEqual(result.slots, {});
+  assert.equal(result.slots.n, undefined);
 });
 
 test('assignCard mueve la carta si el destino esta vacio', () => {
@@ -71,6 +80,7 @@ test('assignCard no deja la misma carta en dos slots', () => {
   s = TarotControl.assignCard(s, 'c', MOON);
   const ids = Object.values(s.slots).map((x) => x.cardId);
   assert.equal(new Set(ids).size, ids.length);
+  assert.equal(Object.keys(s.slots).length, 2);
 });
 
 test('assignCard no deja la misma carta en dos slots al moverla', () => {
@@ -226,7 +236,18 @@ test('clearSlots no muta el estado original', () => {
 test('changeLayout no muta el estado original', () => {
   const { TarotControl, TarotDeck } = W();
   const original = TarotControl.assignCard(TarotDeck.emptyState('cruz'), 'n', FOOL);
-  TarotControl.changeLayout(original, 'piramide');
+  const result = TarotControl.changeLayout(original, 'piramide');
   assert.equal(original.layout, 'cruz');
   assert.equal(original.slots.n.cardId, 'fool');
+  assert.notEqual(result, original);
+});
+
+test('changeLayout conserva updatedAt y resetea los slots', () => {
+  const { TarotControl, TarotDeck } = W();
+  const original = TarotControl.assignCard(TarotDeck.emptyState('cruz'), 'n', FOOL);
+  original.updatedAt = 12345;
+  const result = TarotControl.changeLayout(original, 'piramide');
+  assert.equal(result.layout, 'piramide');
+  assert.deepEqual(result.slots, {});
+  assert.equal(result.updatedAt, 12345);
 });

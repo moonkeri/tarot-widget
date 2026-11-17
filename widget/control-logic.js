@@ -18,8 +18,12 @@
     return out;
   }
 
-  function withSlots(state, slots) {
-    return { layout: state.layout, slots: slots, updatedAt: state.updatedAt || 0 };
+  function withSlots(state, slots, layout) {
+    return {
+      layout: layout === undefined ? state.layout : layout,
+      slots: slots,
+      updatedAt: state.updatedAt || 0
+    };
   }
 
   function findSlotWithCard(slots, cardId) {
@@ -96,7 +100,9 @@
 
   function changeLayout(state, layoutId) {
     if (!Deck.getLayout(layoutId)) return state;
-    return { layout: layoutId, slots: {}, updatedAt: state.updatedAt || 0 };
+    // Cambiar de layout resetea los slots: los ids de slot no se comparten
+    // entre layouts (spec 6.3).
+    return withSlots(state, {}, layoutId);
   }
 
   function slotFor(state, slotId) {
