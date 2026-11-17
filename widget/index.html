@@ -1,0 +1,32 @@
+<div id="tarot-root" class="tarot-root">
+  <!-- ============ MODO CONTROL ============ -->
+  <section id="control-panel" class="control-panel" hidden>
+    <header class="control-header">
+      <div class="layout-tabs" id="layout-tabs"></div>
+      <div class="control-actions">
+        <button type="button" class="btn" id="btn-shuffle">Barajar</button>
+        <button type="button" class="btn btn--danger" id="btn-clear">Limpiar</button>
+      </div>
+    </header>
+
+    <div class="slots-row" id="slots-row"></div>
+
+    <div class="search-row">
+      <input type="search" id="deck-search" class="deck-search" placeholder="Filtrar cartas..." autocomplete="off" />
+      <span class="search-count" id="search-count"></span>
+    </div>
+
+    <div class="deck-grid" id="deck-grid"></div>
+
+    <details class="debug" id="debug-panel" hidden>
+      <summary>Diagnostico</summary>
+      <pre id="tarot-debug"></pre>
+    </details>
+  </section>
+
+  <!-- ============ MODO DISPLAY ============ -->
+  <section id="display-root" class="display-root" hidden>
+    <div class="layout" id="display-layout"></div>
+    <div class="display-placeholder" id="display-placeholder" hidden></div>
+  </section>
+</div>
