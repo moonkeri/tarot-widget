@@ -13,6 +13,12 @@ function cargar(namespaces) {
 
 const W = () => cargar(['deck-logic.js', 'control-logic.js']);
 
+function cargarEn(win, archivo) {
+  const src = readFileSync(new URL('../widget/' + archivo, import.meta.url), 'utf8');
+  new Function('window', src)(win);
+  return win;
+}
+
 const FOOL = { cardId: 'fool', name: 'El Loco', image: 'cards/fool.svg' };
 const MOON = { cardId: 'moon', name: 'La Luna', image: 'cards/moon.svg' };
 
@@ -250,4 +256,15 @@ test('changeLayout conserva updatedAt y resetea los slots', () => {
   assert.equal(result.layout, 'piramide');
   assert.deepEqual(result.slots, {});
   assert.equal(result.updatedAt, 12345);
+});
+
+test('control-logic funciona aunque se cargue antes que deck-logic', () => {
+  const win = {};
+  cargarEn(win, 'control-logic.js');
+  assert.ok(win.TarotControl);
+  assert.equal(typeof win.TarotControl.assignCard, 'function');
+  cargarEn(win, 'deck-logic.js');
+  const s = win.TarotControl.assignCard(win.TarotDeck.emptyState('cruz'), 'n', FOOL);
+  assert.equal(s.slots.n.cardId, 'fool');
+  assert.equal(s.slots.n.name, 'El Loco');
 });

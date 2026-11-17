@@ -116,6 +116,13 @@
   opacity: 0.55;
 }
 
+/* Nombre de una carta cuya imagen no se pudo cargar: sigue legible, pero
+   en gris para indicar que la ilustracion no esta disponible. */
+.card-name--missing {
+  color: {{textColor}};
+  opacity: 0.55;
+}
+
 .card-meta {
   display: flex;
   flex-direction: column;

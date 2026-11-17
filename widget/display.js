@@ -53,6 +53,7 @@
       var target = document.getElementById('display-layout');
       if (!target) return;
       target.innerHTML = html;
+      App.bindImageFallbacks(target, state);
       var layout = global.TarotDeck.getLayout(state.layout);
       target.style.gridTemplateColumns = 'repeat(' + (layout ? layout.cols : 3) + ', auto)';
       target.style.gridTemplateRows = 'repeat(' + (layout ? layout.rows : 1) + ', auto)';
@@ -61,6 +62,43 @@
         var vacio = !state.slots || !Object.keys(state.slots).length;
         placeholder.hidden = !(vacio && App.fieldData && App.fieldData.showPlaceholder);
         if (!placeholder.hidden) placeholder.textContent = 'Preparando la tirada...';
+      }
+    },
+
+    // El DOM escucha el error de carga de cada imagen. Al fallar, la imagen
+    // se sustituye por el placeholder disenado y el nombre se vuelve gris.
+    // La imagen se retira antes de insertar el placeholder, asi el mismo
+    // error no puede volver a dispararse en bucle.
+    bindImageFallbacks: function (target, state) {
+      if (!target || typeof target.querySelectorAll !== 'function') return;
+      var images = target.querySelectorAll('img[data-card-image]');
+      for (var i = 0; i < images.length; i++) {
+        (function (img) {
+          img.addEventListener('error', function () {
+            var slot = img.closest ? img.closest('.slot') : null;
+            if (!slot) return;
+            if (slot.getAttribute('data-image-failed') === '1') return;
+            slot.setAttribute('data-image-failed', '1');
+            slot.classList.add('slot--missing');
+
+            var placeholder = document.createElement('div');
+            placeholder.className = 'card-img card-img--missing';
+            placeholder.setAttribute('aria-hidden', 'true');
+            placeholder.textContent = '?';
+            if (img.parentNode) img.parentNode.replaceChild(placeholder, img);
+
+            var name = slot.querySelector('.card-name');
+            if (!name) return;
+            var cardId = img.getAttribute('data-card-id');
+            var assigned = state && state.slots ? state.slots[slot.getAttribute('data-slot')] : null;
+            var storedName = assigned && assigned.name ? assigned.name : cardId;
+            if (global.TarotDisplay && global.TarotDisplay.missingCardView) {
+              storedName = global.TarotDisplay.missingCardView(storedName).name;
+            }
+            name.textContent = storedName;
+            name.classList.add('card-name--missing');
+          }, { once: true });
+        })(images[i]);
       }
     }
   };

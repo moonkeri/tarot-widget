@@ -228,8 +228,9 @@ no tiene ninguna carta valida, no escribe nada y termina con codigo de error 1.
 Mientras uses los placeholders, el flujo de la tirada sigue siendo valido: solo
 cambian las ilustraciones. Si una URL de imagen no resuelve (por ejemplo, si
 no has publicado las imagenes o si no has reemplazado `TU-USUARIO`), el display
-muestra un hueco con borde y el icono de imagen rota del navegador. El recuadro
-con `?` solo aparece cuando el estado no trae ninguna URL para esa carta.
+sustituye la imagen por el placeholder disenado con `?` y muestra el nombre de
+la carta en gris. El mismo placeholder aparece cuando el estado no trae
+ninguna URL para esa carta.
 
 # Verificacion final
 

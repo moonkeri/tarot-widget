@@ -1,7 +1,12 @@
 (function (global) {
   'use strict';
 
-  var Deck = global.TarotDeck;
+  // TarotDeck se resuelve de forma perezosa, en el momento de usarlo, y no
+  // al evaluar el script. Asi el orden de carga de los scripts del widget no
+  // importa: control-logic.js puede pegarse antes que deck-logic.js.
+  function deck() {
+    return global.TarotDeck;
+  }
 
   function cloneSlots(slots) {
     var out = {};
@@ -35,6 +40,8 @@
   }
 
   function assignCard(state, slotId, card) {
+    var Deck = deck();
+    if (!Deck) return state;
     var layout = Deck.getLayout(state.layout);
     if (!layout) return state;
     if (!card || typeof card.cardId !== 'string' || !card.cardId) return state;
@@ -99,7 +106,8 @@
   }
 
   function changeLayout(state, layoutId) {
-    if (!Deck.getLayout(layoutId)) return state;
+    var Deck = deck();
+    if (!Deck || !Deck.getLayout(layoutId)) return state;
     // Cambiar de layout resetea los slots: los ids de slot no se comparten
     // entre layouts (spec 6.3).
     return withSlots(state, {}, layoutId);

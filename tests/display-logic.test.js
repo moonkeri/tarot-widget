@@ -203,6 +203,24 @@ test('renderHTML marca slot--missing cuando falta la image', () => {
   assert.ok(html.includes('slot--missing'));
 });
 
+test('renderHTML marca la imagen para detectar si no carga', () => {
+  const { TarotDisplay } = W();
+  const html = TarotDisplay.renderHTML(
+    estado({ n: slot('fool', 'El Loco', 'cards/fool.svg') }),
+    null,
+    { showSlotLabels: false, showOrientation: true }
+  );
+  assert.ok(html.includes('data-card-image'));
+  assert.ok(html.includes('data-card-id="fool"'));
+});
+
+test('missingCardView conserva el nombre y marca la carta como ausente', () => {
+  const { TarotDisplay } = W();
+  const view = TarotDisplay.missingCardView('El Loco');
+  assert.equal(view.name, 'El Loco');
+  assert.equal(view.missing, true);
+});
+
 test('renderHTML posiciona los slots con las coordenadas del layout', () => {
   const { TarotDisplay, TarotDeck } = W();
   const html = TarotDisplay.renderHTML(TarotDeck.emptyState('cruz'), null, {

@@ -74,6 +74,15 @@
     return out;
   }
 
+  // Estado puro de la carta cuando su imagen no se puede cargar. El nombre
+  // viene del estado guardado, por lo que el display no necesita el catalogo.
+  function missingCardView(name) {
+    return {
+      name: name == null ? '' : String(name),
+      missing: true
+    };
+  }
+
   function renderHTML(state, catalog, opts) {
     opts = opts || {};
     var showSlotLabels = !!opts.showSlotLabels;
@@ -105,7 +114,8 @@
         html += '<div class="card-img card-img--missing" aria-hidden="true">?</div>';
       } else {
         html += '<img class="card-img' + (r.orientation === 'down' ? ' card-img--down' : '') +
-          '" src="' + escapeHTML(r.image) + '" alt="" />';
+          '" src="' + escapeHTML(r.image) + '" alt="" data-card-image="1" data-card-id="' +
+          escapeHTML(r.cardId) + '" />';
       }
       html += '<div class="card-meta">';
       if (showSlotLabels) {
@@ -126,6 +136,7 @@
   global.TarotDisplay = {
     resolveCards: resolveCards,
     renderHTML: renderHTML,
+    missingCardView: missingCardView,
     escapeHTML: escapeHTML
   };
 })(typeof window !== 'undefined' ? window : globalThis);
