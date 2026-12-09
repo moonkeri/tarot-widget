@@ -1,7 +1,7 @@
 {
   "version": 1,
   "deckName": "Mazo Personal",
-  "baseUrl": "https://TU-USUARIO.github.io/tarot-widget/deck/",
+  "baseUrl": "https://moonkeri.github.io/tarot-widget/deck/",
   "cards": [
     {
       "id": "fool",
@@ -9,7 +9,7 @@
       "arcana": "major",
       "suit": null,
       "number": 0,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-00-fool.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/major-00-fool.svg"
     },
     {
       "id": "magician",
@@ -17,7 +17,7 @@
       "arcana": "major",
       "suit": null,
       "number": 1,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-01-magician.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/major-01-magician.svg"
     },
     {
       "id": "high-priestess",
@@ -25,7 +25,7 @@
       "arcana": "major",
       "suit": null,
       "number": 2,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-02-high-priestess.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/major-02-high-priestess.svg"
     },
     {
       "id": "empress",
@@ -33,7 +33,7 @@
       "arcana": "major",
       "suit": null,
       "number": 3,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-03-empress.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/major-03-empress.svg"
     },
     {
       "id": "emperor",
@@ -41,7 +41,7 @@
       "arcana": "major",
       "suit": null,
       "number": 4,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-04-emperor.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/major-04-emperor.svg"
     },
     {
       "id": "hierophant",
@@ -49,7 +49,7 @@
       "arcana": "major",
       "suit": null,
       "number": 5,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-05-hierophant.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/major-05-hierophant.svg"
     },
     {
       "id": "lovers",
@@ -57,7 +57,7 @@
       "arcana": "major",
       "suit": null,
       "number": 6,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-06-lovers.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/major-06-lovers.svg"
     },
     {
       "id": "chariot",
@@ -65,7 +65,7 @@
       "arcana": "major",
       "suit": null,
       "number": 7,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-07-chariot.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/major-07-chariot.svg"
     },
     {
       "id": "strength",
@@ -73,7 +73,7 @@
       "arcana": "major",
       "suit": null,
       "number": 8,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-08-strength.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/major-08-strength.svg"
     },
     {
       "id": "hermit",
@@ -81,7 +81,7 @@
       "arcana": "major",
       "suit": null,
       "number": 9,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-09-hermit.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/major-09-hermit.svg"
     },
     {
       "id": "wheel-of-fortune",
@@ -89,7 +89,7 @@
       "arcana": "major",
       "suit": null,
       "number": 10,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-10-wheel-of-fortune.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/major-10-wheel-of-fortune.svg"
     },
     {
       "id": "justice",
@@ -97,7 +97,7 @@
       "arcana": "major",
       "suit": null,
       "number": 11,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-11-justice.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/major-11-justice.svg"
     },
     {
       "id": "hanged-man",
@@ -105,7 +105,7 @@
       "arcana": "major",
       "suit": null,
       "number": 12,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-12-hanged-man.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/major-12-hanged-man.svg"
     },
     {
       "id": "death",
@@ -113,7 +113,7 @@
       "arcana": "major",
       "suit": null,
       "number": 13,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-13-death.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/major-13-death.svg"
     },
     {
       "id": "temperance",
@@ -121,7 +121,7 @@
       "arcana": "major",
       "suit": null,
       "number": 14,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-14-temperance.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/major-14-temperance.svg"
     },
     {
       "id": "devil",
@@ -129,7 +129,7 @@
       "arcana": "major",
       "suit": null,
       "number": 15,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-15-devil.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/major-15-devil.svg"
     },
     {
       "id": "tower",
@@ -137,7 +137,7 @@
       "arcana": "major",
       "suit": null,
       "number": 16,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-16-tower.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/major-16-tower.svg"
     },
     {
       "id": "star",
@@ -145,7 +145,7 @@
       "arcana": "major",
       "suit": null,
       "number": 17,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-17-star.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/major-17-star.svg"
     },
     {
       "id": "moon",
@@ -153,7 +153,7 @@
       "arcana": "major",
       "suit": null,
       "number": 18,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-18-moon.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/major-18-moon.svg"
     },
     {
       "id": "sun",
@@ -161,7 +161,7 @@
       "arcana": "major",
       "suit": null,
       "number": 19,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-19-sun.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/major-19-sun.svg"
     },
     {
       "id": "judgement",
@@ -169,7 +169,7 @@
       "arcana": "major",
       "suit": null,
       "number": 20,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-20-judgement.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/major-20-judgement.svg"
     },
     {
       "id": "world",
@@ -177,7 +177,7 @@
       "arcana": "major",
       "suit": null,
       "number": 21,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/major-21-world.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/major-21-world.svg"
     },
     {
       "id": "ace-cups",
@@ -185,7 +185,7 @@
       "arcana": "minor",
       "suit": "cups",
       "number": 1,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-ace-cups.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-ace-cups.svg"
     },
     {
       "id": "two-cups",
@@ -193,7 +193,7 @@
       "arcana": "minor",
       "suit": "cups",
       "number": 2,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-two-cups.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-two-cups.svg"
     },
     {
       "id": "three-cups",
@@ -201,7 +201,7 @@
       "arcana": "minor",
       "suit": "cups",
       "number": 3,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-three-cups.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-three-cups.svg"
     },
     {
       "id": "four-cups",
@@ -209,7 +209,7 @@
       "arcana": "minor",
       "suit": "cups",
       "number": 4,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-four-cups.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-four-cups.svg"
     },
     {
       "id": "five-cups",
@@ -217,7 +217,7 @@
       "arcana": "minor",
       "suit": "cups",
       "number": 5,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-five-cups.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-five-cups.svg"
     },
     {
       "id": "six-cups",
@@ -225,7 +225,7 @@
       "arcana": "minor",
       "suit": "cups",
       "number": 6,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-six-cups.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-six-cups.svg"
     },
     {
       "id": "seven-cups",
@@ -233,7 +233,7 @@
       "arcana": "minor",
       "suit": "cups",
       "number": 7,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-seven-cups.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-seven-cups.svg"
     },
     {
       "id": "eight-cups",
@@ -241,7 +241,7 @@
       "arcana": "minor",
       "suit": "cups",
       "number": 8,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-eight-cups.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-eight-cups.svg"
     },
     {
       "id": "nine-cups",
@@ -249,7 +249,7 @@
       "arcana": "minor",
       "suit": "cups",
       "number": 9,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-nine-cups.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-nine-cups.svg"
     },
     {
       "id": "ten-cups",
@@ -257,7 +257,7 @@
       "arcana": "minor",
       "suit": "cups",
       "number": 10,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-ten-cups.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-ten-cups.svg"
     },
     {
       "id": "page-cups",
@@ -265,7 +265,7 @@
       "arcana": "minor",
       "suit": "cups",
       "number": 11,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-page-cups.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-page-cups.svg"
     },
     {
       "id": "knight-cups",
@@ -273,7 +273,7 @@
       "arcana": "minor",
       "suit": "cups",
       "number": 12,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-knight-cups.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-knight-cups.svg"
     },
     {
       "id": "queen-cups",
@@ -281,7 +281,7 @@
       "arcana": "minor",
       "suit": "cups",
       "number": 13,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-queen-cups.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-queen-cups.svg"
     },
     {
       "id": "king-cups",
@@ -289,7 +289,7 @@
       "arcana": "minor",
       "suit": "cups",
       "number": 14,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-king-cups.png"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-king-cups.png"
     },
     {
       "id": "ace-coins",
@@ -297,7 +297,7 @@
       "arcana": "minor",
       "suit": "coins",
       "number": 1,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-ace-coins.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-ace-coins.svg"
     },
     {
       "id": "two-coins",
@@ -305,7 +305,7 @@
       "arcana": "minor",
       "suit": "coins",
       "number": 2,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-two-coins.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-two-coins.svg"
     },
     {
       "id": "three-coins",
@@ -313,7 +313,7 @@
       "arcana": "minor",
       "suit": "coins",
       "number": 3,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-three-coins.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-three-coins.svg"
     },
     {
       "id": "four-coins",
@@ -321,7 +321,7 @@
       "arcana": "minor",
       "suit": "coins",
       "number": 4,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-four-coins.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-four-coins.svg"
     },
     {
       "id": "five-coins",
@@ -329,7 +329,7 @@
       "arcana": "minor",
       "suit": "coins",
       "number": 5,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-five-coins.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-five-coins.svg"
     },
     {
       "id": "six-coins",
@@ -337,7 +337,7 @@
       "arcana": "minor",
       "suit": "coins",
       "number": 6,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-six-coins.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-six-coins.svg"
     },
     {
       "id": "seven-coins",
@@ -345,7 +345,7 @@
       "arcana": "minor",
       "suit": "coins",
       "number": 7,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-seven-coins.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-seven-coins.svg"
     },
     {
       "id": "eight-coins",
@@ -353,7 +353,7 @@
       "arcana": "minor",
       "suit": "coins",
       "number": 8,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-eight-coins.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-eight-coins.svg"
     },
     {
       "id": "nine-coins",
@@ -361,7 +361,7 @@
       "arcana": "minor",
       "suit": "coins",
       "number": 9,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-nine-coins.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-nine-coins.svg"
     },
     {
       "id": "ten-coins",
@@ -369,7 +369,7 @@
       "arcana": "minor",
       "suit": "coins",
       "number": 10,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-ten-coins.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-ten-coins.svg"
     },
     {
       "id": "page-coins",
@@ -377,7 +377,7 @@
       "arcana": "minor",
       "suit": "coins",
       "number": 11,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-page-coins.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-page-coins.svg"
     },
     {
       "id": "knight-coins",
@@ -385,7 +385,7 @@
       "arcana": "minor",
       "suit": "coins",
       "number": 12,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-knight-coins.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-knight-coins.svg"
     },
     {
       "id": "queen-coins",
@@ -393,7 +393,7 @@
       "arcana": "minor",
       "suit": "coins",
       "number": 13,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-queen-coins.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-queen-coins.svg"
     },
     {
       "id": "king-coins",
@@ -401,7 +401,7 @@
       "arcana": "minor",
       "suit": "coins",
       "number": 14,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-king-coins.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-king-coins.svg"
     },
     {
       "id": "ace-swords",
@@ -409,7 +409,7 @@
       "arcana": "minor",
       "suit": "swords",
       "number": 1,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-ace-swords.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-ace-swords.svg"
     },
     {
       "id": "two-swords",
@@ -417,7 +417,7 @@
       "arcana": "minor",
       "suit": "swords",
       "number": 2,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-two-swords.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-two-swords.svg"
     },
     {
       "id": "three-swords",
@@ -425,7 +425,7 @@
       "arcana": "minor",
       "suit": "swords",
       "number": 3,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-three-swords.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-three-swords.svg"
     },
     {
       "id": "four-swords",
@@ -433,7 +433,7 @@
       "arcana": "minor",
       "suit": "swords",
       "number": 4,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-four-swords.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-four-swords.svg"
     },
     {
       "id": "five-swords",
@@ -441,7 +441,7 @@
       "arcana": "minor",
       "suit": "swords",
       "number": 5,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-five-swords.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-five-swords.svg"
     },
     {
       "id": "six-swords",
@@ -449,7 +449,7 @@
       "arcana": "minor",
       "suit": "swords",
       "number": 6,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-six-swords.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-six-swords.svg"
     },
     {
       "id": "seven-swords",
@@ -457,7 +457,7 @@
       "arcana": "minor",
       "suit": "swords",
       "number": 7,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-seven-swords.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-seven-swords.svg"
     },
     {
       "id": "eight-swords",
@@ -465,7 +465,7 @@
       "arcana": "minor",
       "suit": "swords",
       "number": 8,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-eight-swords.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-eight-swords.svg"
     },
     {
       "id": "nine-swords",
@@ -473,7 +473,7 @@
       "arcana": "minor",
       "suit": "swords",
       "number": 9,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-nine-swords.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-nine-swords.svg"
     },
     {
       "id": "ten-swords",
@@ -481,7 +481,7 @@
       "arcana": "minor",
       "suit": "swords",
       "number": 10,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-ten-swords.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-ten-swords.svg"
     },
     {
       "id": "page-swords",
@@ -489,7 +489,7 @@
       "arcana": "minor",
       "suit": "swords",
       "number": 11,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-page-swords.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-page-swords.svg"
     },
     {
       "id": "knight-swords",
@@ -497,7 +497,7 @@
       "arcana": "minor",
       "suit": "swords",
       "number": 12,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-knight-swords.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-knight-swords.svg"
     },
     {
       "id": "queen-swords",
@@ -505,7 +505,7 @@
       "arcana": "minor",
       "suit": "swords",
       "number": 13,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-queen-swords.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-queen-swords.svg"
     },
     {
       "id": "king-swords",
@@ -513,7 +513,7 @@
       "arcana": "minor",
       "suit": "swords",
       "number": 14,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-king-swords.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-king-swords.svg"
     },
     {
       "id": "ace-wands",
@@ -521,7 +521,7 @@
       "arcana": "minor",
       "suit": "wands",
       "number": 1,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-ace-wands.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-ace-wands.svg"
     },
     {
       "id": "two-wands",
@@ -529,7 +529,7 @@
       "arcana": "minor",
       "suit": "wands",
       "number": 2,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-two-wands.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-two-wands.svg"
     },
     {
       "id": "three-wands",
@@ -537,7 +537,7 @@
       "arcana": "minor",
       "suit": "wands",
       "number": 3,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-three-wands.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-three-wands.svg"
     },
     {
       "id": "four-wands",
@@ -545,7 +545,7 @@
       "arcana": "minor",
       "suit": "wands",
       "number": 4,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-four-wands.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-four-wands.svg"
     },
     {
       "id": "five-wands",
@@ -553,7 +553,7 @@
       "arcana": "minor",
       "suit": "wands",
       "number": 5,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-five-wands.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-five-wands.svg"
     },
     {
       "id": "six-wands",
@@ -561,7 +561,7 @@
       "arcana": "minor",
       "suit": "wands",
       "number": 6,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-six-wands.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-six-wands.svg"
     },
     {
       "id": "seven-wands",
@@ -569,7 +569,7 @@
       "arcana": "minor",
       "suit": "wands",
       "number": 7,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-seven-wands.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-seven-wands.svg"
     },
     {
       "id": "eight-wands",
@@ -577,7 +577,7 @@
       "arcana": "minor",
       "suit": "wands",
       "number": 8,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-eight-wands.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-eight-wands.svg"
     },
     {
       "id": "nine-wands",
@@ -585,7 +585,7 @@
       "arcana": "minor",
       "suit": "wands",
       "number": 9,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-nine-wands.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-nine-wands.svg"
     },
     {
       "id": "ten-wands",
@@ -593,7 +593,7 @@
       "arcana": "minor",
       "suit": "wands",
       "number": 10,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-ten-wands.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-ten-wands.svg"
     },
     {
       "id": "page-wands",
@@ -601,7 +601,7 @@
       "arcana": "minor",
       "suit": "wands",
       "number": 11,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-page-wands.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-page-wands.svg"
     },
     {
       "id": "knight-wands",
@@ -609,7 +609,7 @@
       "arcana": "minor",
       "suit": "wands",
       "number": 12,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-knight-wands.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-knight-wands.svg"
     },
     {
       "id": "queen-wands",
@@ -617,7 +617,7 @@
       "arcana": "minor",
       "suit": "wands",
       "number": 13,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-queen-wands.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-queen-wands.svg"
     },
     {
       "id": "king-wands",
@@ -625,7 +625,7 @@
       "arcana": "minor",
       "suit": "wands",
       "number": 14,
-      "image": "https://TU-USUARIO.github.io/tarot-widget/deck/cards/minor-king-wands.svg"
+      "image": "https://moonkeri.github.io/tarot-widget/deck/cards/minor-king-wands.svg"
     }
   ]
 }

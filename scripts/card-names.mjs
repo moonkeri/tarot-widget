@@ -11,7 +11,7 @@
 // OJO: es uno de los 2 sitios con "TU-USUARIO" (el otro es widget/fields.json).
 // Las URLs del deck.json son SIEMPRE absolutas porque el widget de
 // StreamElements se sirve desde streamelements.com, no desde GitHub Pages.
-export const DEFAULT_BASE_URL = 'https://TU-USUARIO.github.io/tarot-widget/deck/';
+export const DEFAULT_BASE_URL = 'https://moonkeri.github.io/tarot-widget/deck/';
 
 // Ranks de los arcana menores, en orden canonico (number = 1..14).
 export const RANKS = [

@@ -16,7 +16,7 @@
   "deckUrl": {
     "type": "text",
     "label": "URL del deck.json (solo modo control)",
-    "value": "https://TU-USUARIO.github.io/tarot-widget/deck/deck.json"
+    "value": "https://moonkeri.github.io/tarot-widget/deck/deck.json"
   },
   "cardWidth": {
     "type": "number",
